@@ -1,0 +1,11 @@
+model,side,score_pct
+v0,white,42.28515625
+early17k,white,49.4140625
+ppo100k,white,52.05078125
+latest600k,white,51.5625
+pool600k,white,49.90234375
+v0,black,38.28125
+early17k,black,44.43359375
+ppo100k,black,46.19140625
+latest600k,black,51.46484375
+pool600k,black,49.0234375

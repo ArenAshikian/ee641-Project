@@ -7,8 +7,8 @@ import numpy as np
 import torch
 
 from chess_rl.network import ChessNetwork
-from chess_rl.ppo_batch import batched_moves, rollout_latest_batched
-from chess_rl.ppo_train import one_move, rollout_game
+from chess_rl.training.rollouts import batched_moves, rollout_latest_batched
+from chess_rl.training.ppo import one_move, rollout_game
 
 
 class TestBatchedSearchFreeRollout(unittest.TestCase):

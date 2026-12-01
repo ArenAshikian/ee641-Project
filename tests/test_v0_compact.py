@@ -7,7 +7,7 @@ from pathlib import Path
 import chess
 import numpy as np
 
-from chess_rl.compact_dataset import pack_boards, unpack_boards, write_shard, load_shard
+from chess_rl.data.shards import pack_boards, unpack_boards, write_shard, load_shard
 from chess_rl.encoding import encode_board, action_for_move
 
 

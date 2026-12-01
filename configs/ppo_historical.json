@@ -1,0 +1,4 @@
+{
+  "description": "Historical-pool continuation from V100; requires V0 and V10-V100 archives and matching starts.",
+  "command": ["train", "historical", "train", "--steps", "1149"]
+}

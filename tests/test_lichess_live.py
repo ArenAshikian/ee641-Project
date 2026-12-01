@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 import chess
 
-from chess_rl.lichess_live import (LiveBot, challenge_reason, reconstruct_board,
+from chess_rl.lichess_bot import (LiveBot, challenge_reason, reconstruct_board,
                                   state_from_event, move_to_submit)
 
 
@@ -42,7 +42,7 @@ class TestLive(unittest.TestCase):
 
     def test_one_inference_and_no_duplicate(self):
         state = {'status': 'started', 'moves': ''}
-        with patch('chess_rl.lichess_live.one_move', return_value=(chess.Move.from_uci('e2e4'), None)) as fn:
+        with patch('chess_rl.lichess_bot.one_move', return_value=(chess.Move.from_uci('e2e4'), None)) as fn:
             move = move_to_submit(state, 'startpos', chess.WHITE, None, object(), 'cpu')
             self.assertEqual(move.uci(), 'e2e4')
             self.assertEqual(fn.call_count, 1)
@@ -55,7 +55,7 @@ class TestLive(unittest.TestCase):
 
     def test_ignore_game_over(self):
         state = {'status': 'mate', 'moves': 'f2f3 e7e5 g2g4 d8h4'}
-        with patch('chess_rl.lichess_live.one_move') as fn:
+        with patch('chess_rl.lichess_bot.one_move') as fn:
             self.assertIsNone(move_to_submit(state, 'startpos', chess.WHITE, None, object(), 'cpu'))
             fn.assert_not_called()
 

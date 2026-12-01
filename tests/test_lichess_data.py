@@ -3,7 +3,7 @@ import unittest
 
 import chess.pgn
 
-from chess_rl.lichess_data import (positions_from_game, read_headers,
+from chess_rl.data.lichess import (positions_from_game, read_headers,
                                   read_raw_games, selection_reason, validation_game)
 
 

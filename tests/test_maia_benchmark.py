@@ -5,8 +5,8 @@ from pathlib import Path
 from unittest.mock import patch
 
 import chess
-from chess_rl import maia_benchmark as mb
-from chess_rl.maia_stats import compare_models, summarize_games
+from chess_rl.evaluation import maia as mb
+from chess_rl.evaluation.statistics import compare_models, summarize_games
 
 
 def game(model, idx, color, score, truncated=False):

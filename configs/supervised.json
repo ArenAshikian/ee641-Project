@@ -1,0 +1,4 @@
+{
+  "description": "Published V0 architecture and data budget; requires CUDA and a new workspace.",
+  "command": ["train", "supervised", "--positions", "20000000", "--positions-per-game", "12", "--epochs", "3", "--blocks", "10", "--channels", "128", "--batch-size", "128", "--learning-rate", "0.0003", "--seed", "7"]
+}

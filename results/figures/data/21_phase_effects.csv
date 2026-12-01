@@ -1,0 +1,7 @@
+comparison,effect,ci_low,ci_high
+Opening | Development,3.321,-1.2941125,7.727174999999998
+Middlegame | Development,-5.4735,-12.3351375,1.4370374999999995
+Endgame | Development,-9.9465,-18.847037500000003,-1.1627125000000043
+Opening | Confirmation,2.9175,-1.6736125,7.778137499999998
+Middlegame | Confirmation,-5.0675,-12.1133625,1.870074999999999
+Endgame | Confirmation,-10.55,-19.8357375,-1.7579500000000008

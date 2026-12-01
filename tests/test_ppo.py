@@ -6,8 +6,8 @@ import numpy as np
 import torch
 
 from chess_rl.network import ChessNetwork
-from chess_rl.ppo_math import compute_gae, masked_distribution, ppo_objective
-from chess_rl.ppo_train import (board_from_opening, final_score, one_move,
+from chess_rl.training.objective import compute_gae, masked_distribution, ppo_objective
+from chess_rl.training.ppo import (board_from_opening, final_score, one_move,
                                 opening_sequences, rollout_game, ppo_update)
 
 

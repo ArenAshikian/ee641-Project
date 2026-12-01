@@ -1,0 +1,87 @@
+{
+  "algorithm": "policyhead",
+  "backend_override": "",
+  "go_nodes": 1,
+  "lc0_sha256": "e32164ceb85ab128e6fe5e02d34cf17608d638335ae7d519f82a58c372e9666b",
+  "uci_options": {
+    "Backend": {
+      "default": "cuda-auto",
+      "max": null,
+      "min": null,
+      "type": "combo"
+    },
+    "BackendOptions": {
+      "default": "",
+      "max": null,
+      "min": null,
+      "type": "string"
+    },
+    "ConfigFile": {
+      "default": "lc0.config",
+      "max": null,
+      "min": null,
+      "type": "string"
+    },
+    "HistoryFill": {
+      "default": "fen_only",
+      "max": null,
+      "min": null,
+      "type": "combo"
+    },
+    "LogFile": {
+      "default": "",
+      "max": null,
+      "min": null,
+      "type": "string"
+    },
+    "NNCacheSize": {
+      "default": "2000000",
+      "max": 999999999,
+      "min": 0,
+      "type": "spin"
+    },
+    "PolicyTemperature": {
+      "default": "1.359000",
+      "max": null,
+      "min": null,
+      "type": "string"
+    },
+    "Ponder": {
+      "default": "False",
+      "max": null,
+      "min": null,
+      "type": "check"
+    },
+    "SyzygyPath": {
+      "default": "",
+      "max": null,
+      "min": null,
+      "type": "string"
+    },
+    "UCI_Chess960": {
+      "default": "False",
+      "max": null,
+      "min": null,
+      "type": "check"
+    },
+    "UCI_ShowMovesLeft": {
+      "default": "False",
+      "max": null,
+      "min": null,
+      "type": "check"
+    },
+    "UCI_ShowWDL": {
+      "default": "False",
+      "max": null,
+      "min": null,
+      "type": "check"
+    },
+    "WeightsFile": {
+      "default": "B:\\EE641_Chess_RL_Starter\\benchmarks\\maia\\maia-1100.pb.gz",
+      "max": null,
+      "min": null,
+      "type": "string"
+    }
+  },
+  "weights_sha256": "e1cf1cd0c96b8a4fa6a275f4b9fd54ed1ffebf9fe44641b9fceded310e9619c4"
+}

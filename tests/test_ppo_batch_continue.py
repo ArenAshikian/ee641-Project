@@ -1,7 +1,7 @@
 """Quick tests for the isolated batched PPO continuation configuration."""
 import unittest
 
-from chess_rl import ppo_batch_continue as c
+from chess_rl.training import latest as c
 
 
 class TestBatchContinuation(unittest.TestCase):

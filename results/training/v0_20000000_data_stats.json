@@ -1,0 +1,80 @@
+{
+  "config": {
+    "data_version": 2,
+    "source": "lichess_db_standard_rated_2026-09.pgn.zst",
+    "source_size_bytes": 29224520887,
+    "positions": 20000000,
+    "positions_per_game": 12,
+    "seed": 7,
+    "checkpoint_games": 1000
+  },
+  "scanned": 16052506,
+  "accepted": 1669761,
+  "counts": {
+    "train": 18000205,
+    "val": 1999795
+  },
+  "parts": {
+    "train": 1670,
+    "val": 1670
+  },
+  "rejections": {
+    "not_rated_blitz_or_rapid": 6007361,
+    "rating_out_of_range": 7885530,
+    "accepted": 1669761,
+    "non_board_termination": 485530,
+    "bot_game": 4317,
+    "missing_result": 7
+  },
+  "thirds": {
+    "train": {
+      "early": 6070861,
+      "middle": 6030642,
+      "late": 5898702
+    },
+    "val": {
+      "early": 674387,
+      "middle": 669810,
+      "late": 655598
+    }
+  },
+  "sum_legal": {
+    "train": {
+      "early": 192687007,
+      "middle": 204144788,
+      "late": 169628265
+    },
+    "val": {
+      "early": 21410979,
+      "middle": 22677420,
+      "late": 18858855
+    }
+  },
+  "results": {
+    "1-0": 823285,
+    "1/2-1/2": 97252,
+    "0-1": 749224
+  },
+  "time_controls": {
+    "rapid": 358946,
+    "blitz": 1310815
+  },
+  "rating_bands": {
+    "1900-1999": 1072575,
+    "1800-1899": 1132731,
+    "2000-2099": 746495,
+    "2100-2199": 385542,
+    "2200-2299": 2179
+  },
+  "sum_game_plies": 116405216,
+  "min_game_plies": 1,
+  "max_game_plies": 575,
+  "total_positions": 20000000,
+  "game_split": "Hash of entire game ID, 90% train / 10% validation",
+  "sample_description": "Up to 12 moves from early, middle, late thirds per selected full game",
+  "source_sampling_limit": "The first eligible games encountered in the September archive",
+  "engine_evaluations": "Never read PGN engine [%eval] annotations",
+  "October_archive": "Reserved for independent final test",
+  "post_move_clock_filter": "Skip moves with recorded remaining time below 30 seconds",
+  "total_extraction_seconds_in_this_run": 7438.7
+}

@@ -1,0 +1,22 @@
+{
+  "source": "lichess_db_standard_rated_2026-09.pgn.zst",
+  "seed": 7,
+  "games_scanned": 3443,
+  "games_accepted": 375,
+  "train_positions": 2632,
+  "validation_positions": 368,
+  "excluded_or_accepted_games_by_reason": {
+    "not_rated_blitz_or_rapid": 1265,
+    "rating_out_of_range": 1671,
+    "accepted": 375,
+    "non_board_termination": 130,
+    "bot_game": 2
+  },
+  "notes": [
+    "Pilot only; September games split by game ID for training and validation.",
+    "An independent October archive is still needed for final testing.",
+    "Only game-result labels are used. PGN engine evaluations are ignored.",
+    "PGN clock is recorded after moves; <30 second post-move clocks are excluded.",
+    "Games ending by time forfeit/abandonment are excluded from value training."
+  ]
+}

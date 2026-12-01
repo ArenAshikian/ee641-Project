@@ -10,11 +10,11 @@ from unittest.mock import patch
 import numpy as np
 import torch
 
-from chess_rl.human_openings import training_openings, digest_openings
-from chess_rl.ppo_scale import (BRANCHES, GAMES, STEPS, archive_file,
+from chess_rl.data.openings import training_openings, digest_openings
+from chess_rl.training.scale import (BRANCHES, GAMES, STEPS, archive_file,
                                 bootstrap_pair_ci, choose_rival, config,
                                 paired_difference, summarize_eval)
-from chess_rl.ppo_scale_metrics import detailed_ppo_update, explained_variance
+from chess_rl.training.objective import detailed_ppo_update, explained_variance
 
 
 class TestHumanPPOStarts(unittest.TestCase):

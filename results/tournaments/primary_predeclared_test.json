@@ -1,0 +1,28 @@
+{
+  "all_clusters_worst_best_bounds": [
+    0.02392578125,
+    0.02392578125
+  ],
+  "ci95": [
+    -0.01171875,
+    0.06005859375
+  ],
+  "complete_four_game_clusters": 512,
+  "difference": 0.02392578125,
+  "excluded_clusters": 0,
+  "expected_source_openings": 512,
+  "left": "latest600k",
+  "opponent": "maia1900",
+  "prespecified": {
+    "alpha": 0.05,
+    "bootstrap_draws": 20000,
+    "ci": "two-sided percentile cluster bootstrap",
+    "decision": "CI entirely above zero supports positive competitive gain",
+    "metric": "paired two-color opening score",
+    "primary_comparison": "latest600k-minus-ppo100k:maia1900",
+    "seed": 64120261125
+  },
+  "right": "ppo100k",
+  "status": "INCONCLUSIVE",
+  "unusable_cluster_fraction": 0.0
+}

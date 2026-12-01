@@ -1,0 +1,50 @@
+{
+  "candidate_algorithm": "one_move(sample=False), one network pass, no search",
+  "checkpoints": {
+    "early17k": "3e9dc8d009cab2f257733e7c1ba2a6dea325fe1cb92fab77028add3da7120d94",
+    "latest600k": "b40bbc9267c162551f852fd1df6f03f2b9e613fbfd49e8095ec5f1aa4ead1126",
+    "pool600k": "bdd6a727924d7a4a7c581800f99738def1663a6c16247f5679b37a0bf7489f2c",
+    "ppo100k": "72b4fcb6efdda3ae065859642c73f075b02744821764dc482f04954a55a0f5a9",
+    "v0": "407ae27f7033f1070da7e8fe45dc9146cf89a1bad4dde60fc2f562accd30593e"
+  },
+  "dataset_sha256": "721cf98d037580c3400a17af7959a2fb642da2e31deafcfefedf2782b0089c79",
+  "git_head": "66c71f7e27409a1ca2e8d5e404adaca646c25f74",
+  "hardware": {
+    "chess": "1.11.2",
+    "cuda_available": true,
+    "cuda_device": "NVIDIA GeForce RTX 3090",
+    "platform": "Windows-10-10.0.22631-SP0",
+    "python": "3.11.9",
+    "torch": "2.11.0+cu130"
+  },
+  "lc0_policyhead_sha256": "e32164ceb85ab128e6fe5e02d34cf17608d638335ae7d519f82a58c372e9666b",
+  "maia_1900_sha256": "e2f565f42d7cd9f122557e6dc4eb84e5bbaedceda1d404dc485d3611c7c97a12",
+  "maia_algorithm": "lc0-policyhead, go nodes 1, no MCTS",
+  "maia_backend_override": "",
+  "max_additional_plies": 400,
+  "previous_manifests": {
+    "maia_confirmation_oct2026.json": "5dbbaebe9a287cbffd201212d0693f9da06e75290a3b8bb2e51d13af61cc655a",
+    "maia_openings.json": "8d2f1c5ccec787442dfa50e6e7bdb0fd0ddf726b41efde1985a60a1fb656bc90",
+    "position_generalization_oct2026.json": "86b823612ae69e4fe097746105307d81830e34df110d1ab2a9530c50d32679ea",
+    "position_generalization_oct2026_confirmation_v3.json": "ddbc37471392e919346716023e479ae7e6138fb36b614c71b83711b18b4e8264",
+    "position_generalization_oct2026_expanded_v2.json": "55e1f776c72254838a4248c0d3a717a6bfa5baa0768a66906d879d2b86521dc3",
+    "ppo_scale_human_openings.json": "91cf72eafe4dc2283aa8165a6eb3d0248865534d54b1c3cc3e4330d21784b4cc"
+  },
+  "primary": "latest600k-minus-ppo100k versus Maia1900, opening-paired bootstrap",
+  "primary_bootstrap_draws": 20000,
+  "primary_bootstrap_seed": 64120261125,
+  "protocol": "ee641-final-tournament-v1-20261124",
+  "seed": 64120261124,
+  "source_hashes": {
+    "chess_rl\\final_search_baselines.py": "015aa3cb35f65392875684c5315f1a60d75c609913c2c8f8b26f95f4dae54e50",
+    "chess_rl\\final_tournament.py": "2606ff091439fd1f66ca29e9e5342e6f0da0892e62e127e2ae4f0baa5c2606f7",
+    "chess_rl\\final_tournament_plots.py": "54e81ea66483d9bc58238fcaaf0d9328c963c159d65118bc2573635187e81ff8",
+    "chess_rl\\final_tournament_stats.py": "dfa115a6c413ffa735271d3d2199c9a083748bbeb7ced5f1a94183f532df120c",
+    "chess_rl\\human_openings.py": "a2cb293fef61d6c5346046b75294598289fafd6ef17fff4f445509bb0a6237cf",
+    "chess_rl\\maia_benchmark.py": "77940babc7b7e39b8c8532ba0fa61d14efb6fa816b26b14795dd98657cdcf7e1",
+    "chess_rl\\maia_confirm.py": "125aa16903569018f4f82720d71149bd40fcf1ec4933516e6d97bd0a76e49500",
+    "chess_rl\\ppo_train.py": "5f4326c31216937f6310bae2702e87f51329b99dbe5b1f57ec42f265a69ca010"
+  },
+  "stageA_games": 5120,
+  "stageB_games": 2048
+}

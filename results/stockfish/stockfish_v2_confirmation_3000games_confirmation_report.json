@@ -1,0 +1,191 @@
+{
+  "status": "complete",
+  "manifest_sha256": "2db636b7eca0d42d6d3e4c0492be99901c026d565133130a14a1da58f804e6de",
+  "source_games": 3000,
+  "total_assessments": 30000,
+  "prespecified": {
+    "status": "specified_before_new_confirmation_predictions",
+    "design": "3000 new October source games; natural + 2-ply modified pairs; 1000 source games per ply-defined phase",
+    "primary_comparison": "latest600k minus v0",
+    "primary_metric": "cpl_capped_1000",
+    "primary_aggregation": "mean of natural and modified loss per source game; then mean over games",
+    "primary_inference": "two-sided 95% percentile bootstrap interval resampling 3000 source games as clusters",
+    "primary_decision": "support for lower capped loss only if entire 95% interval is below zero",
+    "secondary_exploratory": [
+      "pool600k vs latest600k on capped loss",
+      "early17k vs v0 on capped loss",
+      "ppo100k vs v0 on capped loss",
+      "top1/top3 agreement",
+      "natural vs modified positions separately",
+      "fraction of decisions with loss >=200 and >=500 cp",
+      "policy entropy and selected-move probability"
+    ],
+    "multiplicity_note": "Only one confirmatory primary comparison. Others exploratory; intervals unadjusted.",
+    "fixed_stockfish_nodes_per_search": 100000,
+    "fixed_stockfish_binary_sha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+    "fixed_checkpoint_sha256": {
+      "v0": "407ae27f7033f1070da7e8fe45dc9146cf89a1bad4dde60fc2f562accd30593e",
+      "early17k": "3e9dc8d009cab2f257733e7c1ba2a6dea325fe1cb92fab77028add3da7120d94",
+      "ppo100k": "72b4fcb6efdda3ae065859642c73f075b02744821764dc482f04954a55a0f5a9",
+      "latest600k": "b40bbc9267c162551f852fd1df6f03f2b9e613fbfd49e8095ec5f1aa4ead1126",
+      "pool600k": "bdd6a727924d7a4a7c581800f99738def1663a6c16247f5679b37a0bf7489f2c"
+    }
+  },
+  "primary": {
+    "difference": -4.233333333333333,
+    "ci95": [
+      -8.360204166666666,
+      -0.06221250000000176
+    ],
+    "n_games": 3000,
+    "passes_prespecified_two_sided_95pct_criterion": true
+  },
+  "models": {
+    "v0": {
+      "n": 6000,
+      "mean_capped_centipawn_loss": 76.2695,
+      "top1": 0.4666666666666667,
+      "top3": 0.756,
+      "severe_200_fraction": 0.10366666666666667,
+      "severe_500_fraction": 0.04616666666666667,
+      "mean_normalized_entropy": 0.4214961845867431,
+      "mean_move_probability": 0.5553267670456165
+    },
+    "early17k": {
+      "n": 6000,
+      "mean_capped_centipawn_loss": 74.42083333333333,
+      "top1": 0.4638333333333333,
+      "top3": 0.7525,
+      "severe_200_fraction": 0.10066666666666667,
+      "severe_500_fraction": 0.04466666666666667,
+      "mean_normalized_entropy": 0.2822284839885936,
+      "mean_move_probability": 0.6835676155945738
+    },
+    "ppo100k": {
+      "n": 6000,
+      "mean_capped_centipawn_loss": 72.30666666666667,
+      "top1": 0.456,
+      "top3": 0.7516666666666667,
+      "severe_200_fraction": 0.10133333333333333,
+      "severe_500_fraction": 0.042166666666666665,
+      "mean_normalized_entropy": 0.22737968363576688,
+      "mean_move_probability": 0.7389277629438366
+    },
+    "latest600k": {
+      "n": 6000,
+      "mean_capped_centipawn_loss": 72.03616666666667,
+      "top1": 0.4628333333333333,
+      "top3": 0.7495,
+      "severe_200_fraction": 0.0985,
+      "severe_500_fraction": 0.04066666666666666,
+      "mean_normalized_entropy": 0.20723095303638311,
+      "mean_move_probability": 0.7628810421836564
+    },
+    "pool600k": {
+      "n": 6000,
+      "mean_capped_centipawn_loss": 74.579,
+      "top1": 0.45666666666666667,
+      "top3": 0.7436666666666667,
+      "severe_200_fraction": 0.104,
+      "severe_500_fraction": 0.043833333333333335,
+      "mean_normalized_entropy": 0.2194734208240328,
+      "mean_move_probability": 0.7514311472284958
+    }
+  },
+  "secondary_exploratory": {
+    "pool600k-minus-latest600k:cpl_capped_1000": {
+      "difference": 2.5428333333333333,
+      "ci95": [
+        -0.7403708333333333,
+        5.856308333333331
+      ],
+      "n_games": 3000
+    },
+    "pool600k-minus-latest600k:top1": {
+      "difference": -0.006166666666666667,
+      "ci95": [
+        -0.0155,
+        0.0036666666666666666
+      ],
+      "n_games": 3000
+    },
+    "pool600k-minus-latest600k:top3": {
+      "difference": -0.005833333333333334,
+      "ci95": [
+        -0.015166666666666667,
+        0.004166666666666667
+      ],
+      "n_games": 3000
+    },
+    "early17k-minus-v0:cpl_capped_1000": {
+      "difference": -1.8486666666666667,
+      "ci95": [
+        -5.205591666666667,
+        1.359379166666666
+      ],
+      "n_games": 3000
+    },
+    "early17k-minus-v0:top1": {
+      "difference": -0.0028333333333333335,
+      "ci95": [
+        -0.01067083333333333,
+        0.005333333333333333
+      ],
+      "n_games": 3000
+    },
+    "early17k-minus-v0:top3": {
+      "difference": -0.0035,
+      "ci95": [
+        -0.011,
+        0.004
+      ],
+      "n_games": 3000
+    },
+    "ppo100k-minus-v0:cpl_capped_1000": {
+      "difference": -3.962833333333333,
+      "ci95": [
+        -7.862133333333333,
+        -0.2311375000000004
+      ],
+      "n_games": 3000
+    },
+    "ppo100k-minus-v0:top1": {
+      "difference": -0.010666666666666666,
+      "ci95": [
+        -0.02033333333333333,
+        -0.0016666666666666668
+      ],
+      "n_games": 3000
+    },
+    "ppo100k-minus-v0:top3": {
+      "difference": -0.004333333333333333,
+      "ci95": [
+        -0.013,
+        0.004166666666666667
+      ],
+      "n_games": 3000
+    },
+    "latest600k-minus-v0:normal:cpl_capped_1000": {
+      "difference": -1.1003333333333334,
+      "ci95": [
+        -6.826124999999999,
+        4.557991666666657
+      ],
+      "n_games": 3000
+    },
+    "latest600k-minus-v0:modified:cpl_capped_1000": {
+      "difference": -7.366333333333333,
+      "ci95": [
+        -13.401158333333333,
+        -1.5139000000000062
+      ],
+      "n_games": 3000
+    }
+  },
+  "notes": [
+    "The only confirmatory primary test is latest600k vs v0 in capped-1000 cp loss.",
+    "All confidence intervals are unadjusted percentile cluster bootstrap intervals.",
+    "Modified positions are synthetic, not guaranteed more difficult.",
+    "Stockfish fixed-budget move scores are proxies; mate-score mapping can be discontinuous."
+  ]
+}

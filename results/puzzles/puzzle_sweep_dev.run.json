@@ -1,0 +1,1228 @@
+{
+  "schema": 1,
+  "partition": "dev",
+  "puzzle_manifest_sha256": "af89d08a7f7818030e069431ba0c67d828390c12da964a319aaa563fca977117",
+  "puzzle_ids": [
+    "00Hpe",
+    "00hxr",
+    "01LBw",
+    "01dmM",
+    "01e8p",
+    "01t6f",
+    "03x8Z",
+    "04SXy",
+    "05B0n",
+    "05vCQ",
+    "07kTc",
+    "09HP2",
+    "09HWB",
+    "09PPW",
+    "0AHlX",
+    "0BQny",
+    "0E28W",
+    "0FYse",
+    "0Fcc9",
+    "0GRw7",
+    "0HCAq",
+    "0Ha79",
+    "0Hobt",
+    "0JaDk",
+    "0K45X",
+    "0KiWD",
+    "0MxAo",
+    "0O7DA",
+    "0OFLT",
+    "0OoJg",
+    "0OyuJ",
+    "0PKdC",
+    "0PoO9",
+    "0Rkuh",
+    "0Tg2e",
+    "0Vvx4",
+    "0Xfro",
+    "0Y30L",
+    "0YQmd",
+    "0anZM",
+    "0bLp2",
+    "0bWjR",
+    "0cb9w",
+    "0cwVU",
+    "0d1pj",
+    "0dAow",
+    "0dFbj",
+    "0ehgQ",
+    "0g6xt",
+    "0hO8k",
+    "0jNWV",
+    "0jxI5",
+    "0k9dy",
+    "0kAnS",
+    "0lLK2",
+    "0niTM",
+    "0nrjC",
+    "0pU9e",
+    "0qE5T",
+    "0rYK7",
+    "0rnLL",
+    "0rq4o",
+    "0tc6O",
+    "0tkRV",
+    "0tq89",
+    "0uZt7",
+    "0v3QF",
+    "0v5VQ",
+    "0vsyv",
+    "0xiBX",
+    "0yVfB",
+    "10bgg",
+    "12iCK",
+    "13Ief",
+    "13qr5",
+    "14M65",
+    "14d8Y",
+    "16V1p",
+    "16q1y",
+    "174JD",
+    "17d4b",
+    "17u1Y",
+    "1AzlU",
+    "1B55j",
+    "1C0Az",
+    "1DDHg",
+    "1DsLq",
+    "1EVim",
+    "1G2Om",
+    "1G3SQ",
+    "1Gqzf",
+    "1IQ7h",
+    "1JP6w",
+    "1JVMc",
+    "1KLWx",
+    "1KT2K",
+    "1Ledl",
+    "1MEbS",
+    "1MLCD",
+    "1N6Eq",
+    "1PsZh",
+    "1Q7rX",
+    "1RNEH",
+    "1RogD",
+    "1T8uE",
+    "1Td8u",
+    "1W3yk",
+    "1Wzwx",
+    "1YmNc",
+    "1a9iM",
+    "1aDtH",
+    "1aZxW",
+    "1aiqX",
+    "1b5pH",
+    "1buNl",
+    "1c6aj",
+    "1d69L",
+    "1e5tf",
+    "1eNw8",
+    "1fVLk",
+    "1fl4e",
+    "1h2Zn",
+    "1hlGY",
+    "1hp1G",
+    "1iNhP",
+    "1ihYv",
+    "1j9Pd",
+    "1jk6Z",
+    "1kETp",
+    "1kuJj",
+    "1lVFh",
+    "1on7J",
+    "1or6Q",
+    "1otME",
+    "1s0Xu",
+    "1tn8o",
+    "1zhPG",
+    "201hL",
+    "21zXt",
+    "21zoy",
+    "23EiC",
+    "24Z6W",
+    "25YzF",
+    "25jNY",
+    "25zqc",
+    "26ONM",
+    "27BdX",
+    "27Zop",
+    "27sD7",
+    "29Fym",
+    "29tbl",
+    "2AW8M",
+    "2D987",
+    "2DXfg",
+    "2H4sl",
+    "2HSku",
+    "2JWEd",
+    "2KL2K",
+    "2MOLi",
+    "2N6pY",
+    "2PbNU",
+    "2PeDR",
+    "2Q837",
+    "2QM59",
+    "2QwJI",
+    "2RR4Z",
+    "2SOeQ",
+    "2SYd8",
+    "2TC0l",
+    "2TFy8",
+    "2UIXh",
+    "2USP6",
+    "2W1gX",
+    "2WJA4",
+    "2Z30o",
+    "2ZMSN",
+    "2Zdln",
+    "2Zfq2",
+    "2ZiwZ",
+    "2bXQI",
+    "2bhl5",
+    "2dAGA",
+    "2eW2O",
+    "2eyNR",
+    "2fVNn",
+    "2fWOj",
+    "2imcD",
+    "2jD5b",
+    "2jxHg",
+    "2lGXf",
+    "2mABd",
+    "2mNMe",
+    "2mWnO",
+    "2oE3Q",
+    "2r9Oe",
+    "2rg8b",
+    "2sFfE",
+    "2uLZa",
+    "2whJS",
+    "2xUzE",
+    "30WWy",
+    "328f8",
+    "32Qnx",
+    "3385X",
+    "33E81",
+    "34XeG",
+    "36gNm",
+    "37KU9",
+    "38QxJ",
+    "39T5Z",
+    "3A5iN",
+    "3AESP",
+    "3AWfL",
+    "3D3be",
+    "3HNn1",
+    "3HTLH",
+    "3Hihd",
+    "3JF7h",
+    "3KFmp",
+    "3LHyD",
+    "3LTjl",
+    "3ORPH",
+    "3PEyb",
+    "3PQE1",
+    "3UOvx",
+    "3UssZ",
+    "3VX5z",
+    "3WqXd",
+    "3WuwN",
+    "3Y2Fj",
+    "3ZPyb",
+    "3b87T",
+    "3dDgg",
+    "3eSli",
+    "3fAVU",
+    "3ijBP",
+    "3jLKu",
+    "3jrmu",
+    "3k3Nh",
+    "3lJK4",
+    "3mFgL",
+    "3mboj",
+    "3mogZ",
+    "3nu9z",
+    "3o2RW",
+    "3oeED",
+    "3pbgc",
+    "3sbxv",
+    "3tIWn",
+    "3u3QM",
+    "3v1mo",
+    "3vDEY",
+    "3vl6E",
+    "3w3c5",
+    "3wud6",
+    "3wvmU",
+    "3yaTA",
+    "40QlI",
+    "40vJg",
+    "43wg7",
+    "45Vus",
+    "47C3e",
+    "48Ht4",
+    "48fak",
+    "4ADwI",
+    "4BRhz",
+    "4BYfl",
+    "4CMmi",
+    "4FtdG",
+    "4HYKy",
+    "4IZ1Y",
+    "4JDaC",
+    "4Kyk3",
+    "4NLpF",
+    "4R8cT",
+    "4S35u",
+    "4ST8H",
+    "4TxRp",
+    "4Uu46",
+    "4XP3S",
+    "4aLc2",
+    "4b3VF",
+    "4bHGq",
+    "4d1LM",
+    "4dJru",
+    "4dNgc",
+    "4fpRk",
+    "4gT0K",
+    "4gitK",
+    "4gyRq",
+    "4hSW0",
+    "4j32m",
+    "4kdVX",
+    "4mOnX",
+    "4nST1",
+    "4okiN",
+    "4p6j5",
+    "4tGrJ",
+    "4xpDm",
+    "4yA0a"
+  ],
+  "models": {
+    "v0": {
+      "relative_path": "v0_supervised.pt",
+      "sha256": "407ae27f7033f1070da7e8fe45dc9146cf89a1bad4dde60fc2f562accd30593e",
+      "branch": "v0",
+      "ppo_games": 0
+    },
+    "v0010": {
+      "relative_path": "ppo_v0010.pt",
+      "sha256": "fed51fbefd9cdb807480b35f3b4b253d374ed3cb17d0e0ccdb113fea5527196b",
+      "branch": "pilot",
+      "ppo_games": 320
+    },
+    "v0020": {
+      "relative_path": "ppo_v0020.pt",
+      "sha256": "99756ad2cfc7542f01c56b4b94e74f3ac7a129a80bf8b1ecd9c03633e4d86abf",
+      "branch": "pilot",
+      "ppo_games": 1600
+    },
+    "v0030": {
+      "relative_path": "ppo_v0030.pt",
+      "sha256": "b711c93fd4684023324a6ee7525522b2814dd536a576a7938d7b94a9e9c632c3",
+      "branch": "pilot",
+      "ppo_games": 2880
+    },
+    "v0040": {
+      "relative_path": "ppo_v0040.pt",
+      "sha256": "bdc7ff89ad2275cfdc4ce27f76a53ef05cdacc10a038d6cf5fc0bfa36ef8cec4",
+      "branch": "pilot",
+      "ppo_games": 4160
+    },
+    "v0050": {
+      "relative_path": "ppo_v0050.pt",
+      "sha256": "1e15b7b28ff993cf9652e3b969924ac013e2c07cdfc8ce8cad85d08ec73a0dbd",
+      "branch": "pilot",
+      "ppo_games": 5440
+    },
+    "v0060": {
+      "relative_path": "ppo_v0060.pt",
+      "sha256": "f2951df71023bbf4566540b6409ffa1016a950ece8c4370f37f725f4e559e45d",
+      "branch": "pilot",
+      "ppo_games": 6720
+    },
+    "v0070": {
+      "relative_path": "ppo_v0070.pt",
+      "sha256": "8e3e611601ad46f02bcc53734b2996a2b90642aad6f68b2f01ce4a956796d891",
+      "branch": "pilot",
+      "ppo_games": 8000
+    },
+    "v0080": {
+      "relative_path": "ppo_v0080.pt",
+      "sha256": "295b5f9088f21f7cd8061971310fbf44e9d1a6e4de7b6361ce21317b760dad02",
+      "branch": "pilot",
+      "ppo_games": 9280
+    },
+    "v0090": {
+      "relative_path": "ppo_v0090.pt",
+      "sha256": "76728df0a3587f2f114049f1a293d6a78dcc1c0d0035b8a242e885c2b88110dc",
+      "branch": "pilot",
+      "ppo_games": 10560
+    },
+    "v0100": {
+      "relative_path": "ppo_v0100.pt",
+      "sha256": "585589ce794dc36b83caca93202a7592eec5b19634e522efc48405f0f628d700",
+      "branch": "pilot",
+      "ppo_games": 11840
+    },
+    "scale_latest_s0010": {
+      "relative_path": "ppo_scale_latest\\s0010.pt",
+      "sha256": "3e9dc8d009cab2f257733e7c1ba2a6dea325fe1cb92fab77028add3da7120d94",
+      "branch": "scale_latest",
+      "ppo_games": 16960
+    },
+    "scale_latest_s0020": {
+      "relative_path": "ppo_scale_latest\\s0020.pt",
+      "sha256": "c1bd5045ba0c264df7717b0478faad4567412f58d9623d164af263d58efb629d",
+      "branch": "scale_latest",
+      "ppo_games": 22080
+    },
+    "scale_latest_s0030": {
+      "relative_path": "ppo_scale_latest\\s0030.pt",
+      "sha256": "469eac4b1f69fff858a1951cea3ebec778794ce62f78e4803f9bb1200cff279e",
+      "branch": "scale_latest",
+      "ppo_games": 27200
+    },
+    "scale_latest_s0040": {
+      "relative_path": "ppo_scale_latest\\s0040.pt",
+      "sha256": "05cc5391822798ee3179773644797e990901f94f19fc74ad013a54e25ed0c60f",
+      "branch": "scale_latest",
+      "ppo_games": 32320
+    },
+    "scale_latest_s0049": {
+      "relative_path": "ppo_scale_latest\\s0049.pt",
+      "sha256": "75bec742766a4c9709211ade12719064bc0eb6405a4931314cd7d2178f04a748",
+      "branch": "scale_latest",
+      "ppo_games": 36928
+    },
+    "latest_s0026": {
+      "relative_path": "ppo_batch_continue\\s0026.pt",
+      "sha256": "ab34c4011d8fca231116e62273416a5c99f79beb91e601983ddf07b8058ff738",
+      "branch": "latest",
+      "ppo_games": 50240
+    },
+    "latest_s0075": {
+      "relative_path": "ppo_batch_continue\\s0075.pt",
+      "sha256": "02a8b6d506f76a0a172d964c6c3641efef3e5bfa07d849fc405742752643e4cc",
+      "branch": "latest",
+      "ppo_games": 75328
+    },
+    "latest_s0124": {
+      "relative_path": "ppo_batch_continue\\s0124.pt",
+      "sha256": "72b4fcb6efdda3ae065859642c73f075b02744821764dc482f04954a55a0f5a9",
+      "branch": "latest",
+      "ppo_games": 100416
+    },
+    "latest_s0221": {
+      "relative_path": "ppo_batch_continue\\s0221.pt",
+      "sha256": "a06e8613aec377184c4519c2042ea598e1d82a96564af33efe3212bb0bb1fecd",
+      "branch": "latest",
+      "ppo_games": 150080
+    },
+    "latest_s0318": {
+      "relative_path": "ppo_batch_continue\\s0318.pt",
+      "sha256": "ab6488d1304810b3b97fa695e7a49ad7381afbbd0e534d239511a5c69bbaf80f",
+      "branch": "latest",
+      "ppo_games": 199744
+    },
+    "latest_s0514": {
+      "relative_path": "ppo_batch_continue\\s0514.pt",
+      "sha256": "57931258792b293098fc3b86409706f734ab014fb1004f4c4795df97e8c14104",
+      "branch": "latest",
+      "ppo_games": 300096
+    },
+    "latest_s0709": {
+      "relative_path": "ppo_batch_continue\\s0709.pt",
+      "sha256": "53ec9bd9e36cdadb3d719f1cbc15b53155b182c08f894d7bc0e48d32a1bc36fe",
+      "branch": "latest",
+      "ppo_games": 399936
+    },
+    "latest_s0904": {
+      "relative_path": "ppo_batch_continue\\s0904.pt",
+      "sha256": "d3c379d77947aff422fb81490dff3f46a5ff72eccae8c338511aa04c666a3e1a",
+      "branch": "latest",
+      "ppo_games": 499776
+    },
+    "latest_s1100": {
+      "relative_path": "ppo_batch_continue\\s1100.pt",
+      "sha256": "b40bbc9267c162551f852fd1df6f03f2b9e613fbfd49e8095ec5f1aa4ead1126",
+      "branch": "latest",
+      "ppo_games": 600128
+    },
+    "scale_pool_s0010": {
+      "relative_path": "ppo_scale_pool\\s0010.pt",
+      "sha256": "9d1b418bcf64734d1619f6f507fc922957388f95d34bf6e9715645ee2ec47a33",
+      "branch": "scale_pool",
+      "ppo_games": 16960
+    },
+    "scale_pool_s0020": {
+      "relative_path": "ppo_scale_pool\\s0020.pt",
+      "sha256": "02d5c8314194c26c44c482867438dbc5f4f63f4d01079e2ecb47a2f6e832afca",
+      "branch": "scale_pool",
+      "ppo_games": 22080
+    },
+    "scale_pool_s0030": {
+      "relative_path": "ppo_scale_pool\\s0030.pt",
+      "sha256": "d250350bc3f8d59a9a2bda43946d2899180f8fdb2ca78a60838227696a43c8db",
+      "branch": "scale_pool",
+      "ppo_games": 27200
+    },
+    "scale_pool_s0040": {
+      "relative_path": "ppo_scale_pool\\s0040.pt",
+      "sha256": "fea960107bab9b3c07ab38601dcebae8783579b118b77f32127acd95356b262c",
+      "branch": "scale_pool",
+      "ppo_games": 32320
+    },
+    "scale_pool_s0049": {
+      "relative_path": "ppo_scale_pool\\s0049.pt",
+      "sha256": "c18974bb90543e351874415e4d896c3e40810a2489ac2c46bc7be1ae2579e7da",
+      "branch": "scale_pool",
+      "ppo_games": 36928
+    },
+    "pool_s0010": {
+      "relative_path": "ppo_historical_v100\\s0010.pt",
+      "sha256": "e7c1533d5396b024403a752df10d4a10bab27b168d5c1d41893bffead84280d1",
+      "branch": "pool",
+      "ppo_games": 16960
+    },
+    "pool_s0020": {
+      "relative_path": "ppo_historical_v100\\s0020.pt",
+      "sha256": "8478974f3a44b8a1dede92a40e9cdd7de3de694e73ccd97d132370e871c46371",
+      "branch": "pool",
+      "ppo_games": 22080
+    },
+    "pool_s0030": {
+      "relative_path": "ppo_historical_v100\\s0030.pt",
+      "sha256": "8b39cd683dbd9ecc7baa05b9f7320b08bc7a80bf46599d6ea510434fb5ed2999",
+      "branch": "pool",
+      "ppo_games": 27200
+    },
+    "pool_s0040": {
+      "relative_path": "ppo_historical_v100\\s0040.pt",
+      "sha256": "3bd803b4716c5e21b366dcddd505861f4a4d4ac53db2935b2976494cb441ad7b",
+      "branch": "pool",
+      "ppo_games": 32320
+    },
+    "pool_s0049": {
+      "relative_path": "ppo_historical_v100\\s0049.pt",
+      "sha256": "6a37e8d6be1981c28832d6c3f96c1ebe64b0a09a72905750f1e20b854eee70fd",
+      "branch": "pool",
+      "ppo_games": 36928
+    },
+    "pool_s0050": {
+      "relative_path": "ppo_historical_v100\\s0050.pt",
+      "sha256": "053a8c4560dbd7dabdbc5c8ed0783690b11def2846ac57b8b947cdae7bd32268",
+      "branch": "pool",
+      "ppo_games": 37440
+    },
+    "pool_s0060": {
+      "relative_path": "ppo_historical_v100\\s0060.pt",
+      "sha256": "9762d75c2ddbfd6d10ce3d1d50497d47b14665f8390e8085615a728d5650f2b2",
+      "branch": "pool",
+      "ppo_games": 42560
+    },
+    "pool_s0070": {
+      "relative_path": "ppo_historical_v100\\s0070.pt",
+      "sha256": "3c2d60877dcbebb5b83ef14d7e7b62e604ec0491843e5a10014ed84043f4674c",
+      "branch": "pool",
+      "ppo_games": 47680
+    },
+    "pool_s0075": {
+      "relative_path": "ppo_historical_v100\\s0075.pt",
+      "sha256": "228702e379f372e41e78752bb070cb25e9fc4db915b51e04483eacf26a083322",
+      "branch": "pool",
+      "ppo_games": 50240
+    },
+    "pool_s0080": {
+      "relative_path": "ppo_historical_v100\\s0080.pt",
+      "sha256": "eb226992d5afdabbeef9b3f3af11590eadbd17a126fdc6c3e0f4c8e9f696b3d2",
+      "branch": "pool",
+      "ppo_games": 52800
+    },
+    "pool_s0090": {
+      "relative_path": "ppo_historical_v100\\s0090.pt",
+      "sha256": "0b1b807c679b492c3f902dfb0c9507651a8b8923fd2bc8797f8425fc47f6566b",
+      "branch": "pool",
+      "ppo_games": 57920
+    },
+    "pool_s0100": {
+      "relative_path": "ppo_historical_v100\\s0100.pt",
+      "sha256": "2c4ec05450ad77ff5fe302a0e3f8e5339e7278a3df8d8a1116f6399a6f71a87e",
+      "branch": "pool",
+      "ppo_games": 63040
+    },
+    "pool_s0110": {
+      "relative_path": "ppo_historical_v100\\s0110.pt",
+      "sha256": "2059a7c150579f7d682af4988de9f50f6cb79165672f0e69a7544caba8de9996",
+      "branch": "pool",
+      "ppo_games": 68160
+    },
+    "pool_s0120": {
+      "relative_path": "ppo_historical_v100\\s0120.pt",
+      "sha256": "fe2d1f97266a156c79f3a346feb279b4b7d30111d719e8270a40eab7ff881486",
+      "branch": "pool",
+      "ppo_games": 73280
+    },
+    "pool_s0124": {
+      "relative_path": "ppo_historical_v100\\s0124.pt",
+      "sha256": "00d489dc6af6f24a3980badc05ec5c52b9208c1e5aa3b9ba927e63bc444b56b5",
+      "branch": "pool",
+      "ppo_games": 75328
+    },
+    "pool_s0130": {
+      "relative_path": "ppo_historical_v100\\s0130.pt",
+      "sha256": "e42de67c9aa8b2228deb57a5ecefa31204e85d67f0c5f52c98f8fe7f5baaa420",
+      "branch": "pool",
+      "ppo_games": 78400
+    },
+    "pool_s0140": {
+      "relative_path": "ppo_historical_v100\\s0140.pt",
+      "sha256": "0b9e0b4cde2c4b7e37d1a304b3d4a8094397384ff54a6b4e16069ff46a6a30a5",
+      "branch": "pool",
+      "ppo_games": 83520
+    },
+    "pool_s0150": {
+      "relative_path": "ppo_historical_v100\\s0150.pt",
+      "sha256": "c0d109ce5190705c80bf92f82d0efa2526e17c74126d0d405034415d5bb67cd2",
+      "branch": "pool",
+      "ppo_games": 88640
+    },
+    "pool_s0160": {
+      "relative_path": "ppo_historical_v100\\s0160.pt",
+      "sha256": "e950ca6d8d33cb9438fcdc32083184e25a9e301b7ef6e4350ad82b77e8469d41",
+      "branch": "pool",
+      "ppo_games": 93760
+    },
+    "pool_s0170": {
+      "relative_path": "ppo_historical_v100\\s0170.pt",
+      "sha256": "569af5036cc240cbaa65147e1826a845b4623cee9483b0441fb5235049ce5200",
+      "branch": "pool",
+      "ppo_games": 98880
+    },
+    "pool_s0173": {
+      "relative_path": "ppo_historical_v100\\s0173.pt",
+      "sha256": "72222b62e5787ff07221c7ef7f7836017ec8d406bcbcc6c94ffab2214134d15e",
+      "branch": "pool",
+      "ppo_games": 100416
+    },
+    "pool_s0180": {
+      "relative_path": "ppo_historical_v100\\s0180.pt",
+      "sha256": "785f76c574741b97d5d047c34107b7f9995f95cee17994eaefeda2b9b47c54e3",
+      "branch": "pool",
+      "ppo_games": 104000
+    },
+    "pool_s0190": {
+      "relative_path": "ppo_historical_v100\\s0190.pt",
+      "sha256": "68c32e174425819c79feca2ae17eff91b20f194b991a7e370614066833e92ff9",
+      "branch": "pool",
+      "ppo_games": 109120
+    },
+    "pool_s0200": {
+      "relative_path": "ppo_historical_v100\\s0200.pt",
+      "sha256": "29e3a1dd5c6aaa0f2fbe1966d4ddf85891b775bec6e52ff5b02cf625176596d9",
+      "branch": "pool",
+      "ppo_games": 114240
+    },
+    "pool_s0210": {
+      "relative_path": "ppo_historical_v100\\s0210.pt",
+      "sha256": "6fab0ff76615d2788a53d9d9fa63dd79637f21f22117dfc83797d1972ad92fca",
+      "branch": "pool",
+      "ppo_games": 119360
+    },
+    "pool_s0220": {
+      "relative_path": "ppo_historical_v100\\s0220.pt",
+      "sha256": "3a00538cc45456239869eab032199a8a4361f1f31392e36bb9c0fd04849e0c27",
+      "branch": "pool",
+      "ppo_games": 124480
+    },
+    "pool_s0230": {
+      "relative_path": "ppo_historical_v100\\s0230.pt",
+      "sha256": "56cc5b582fb51e84c88f5315802fa9d794dd92e8dc03802d552db57ce8217947",
+      "branch": "pool",
+      "ppo_games": 129600
+    },
+    "pool_s0240": {
+      "relative_path": "ppo_historical_v100\\s0240.pt",
+      "sha256": "83943066f8bf135244d13b9a12d0ba9091acdb816fef62845aa16588b3a8ed83",
+      "branch": "pool",
+      "ppo_games": 134720
+    },
+    "pool_s0250": {
+      "relative_path": "ppo_historical_v100\\s0250.pt",
+      "sha256": "3c18c2ff31b86fec3a8a1b4029cc3d4d204a3642327c461c4070cbca3973c12e",
+      "branch": "pool",
+      "ppo_games": 139840
+    },
+    "pool_s0260": {
+      "relative_path": "ppo_historical_v100\\s0260.pt",
+      "sha256": "633cac128206029773ec9b2313c2179306f8b899c5c2d039300b929528ccbcf6",
+      "branch": "pool",
+      "ppo_games": 144960
+    },
+    "pool_s0270": {
+      "relative_path": "ppo_historical_v100\\s0270.pt",
+      "sha256": "a924c66f10639245ce1575dc2b8e9b9e9821411d1ad17e2be927774ac4ee2e85",
+      "branch": "pool",
+      "ppo_games": 150080
+    },
+    "pool_s0280": {
+      "relative_path": "ppo_historical_v100\\s0280.pt",
+      "sha256": "5f27d2d964392f8a1046ef18992c5c81a405560e12736154fe279cd7e301cfa7",
+      "branch": "pool",
+      "ppo_games": 155200
+    },
+    "pool_s0290": {
+      "relative_path": "ppo_historical_v100\\s0290.pt",
+      "sha256": "dd80bec58021de0d14409a47a8bb165c804d405ae8975d6816bed96e65265523",
+      "branch": "pool",
+      "ppo_games": 160320
+    },
+    "pool_s0300": {
+      "relative_path": "ppo_historical_v100\\s0300.pt",
+      "sha256": "51477756e8e01a679c8759936387a0b6fa558919502a5d01b96d5c0df27ab83b",
+      "branch": "pool",
+      "ppo_games": 165440
+    },
+    "pool_s0310": {
+      "relative_path": "ppo_historical_v100\\s0310.pt",
+      "sha256": "2edcfa62795f38eca639d276d0f6002b1c1bebd428c202798580518171e704ff",
+      "branch": "pool",
+      "ppo_games": 170560
+    },
+    "pool_s0320": {
+      "relative_path": "ppo_historical_v100\\s0320.pt",
+      "sha256": "86e3287e0d5946348a3afa775a12d097ea1e9b725dab6d25bdfe59c5de622668",
+      "branch": "pool",
+      "ppo_games": 175680
+    },
+    "pool_s0330": {
+      "relative_path": "ppo_historical_v100\\s0330.pt",
+      "sha256": "77754421eaa91eaa171f2353d434b7e4d3659c39677693b8b368d2378f3c5f1f",
+      "branch": "pool",
+      "ppo_games": 180800
+    },
+    "pool_s0340": {
+      "relative_path": "ppo_historical_v100\\s0340.pt",
+      "sha256": "9a1afc9f5872981d0cf7b2e79e9eea7a8e789bab78189e72398a886d2876643c",
+      "branch": "pool",
+      "ppo_games": 185920
+    },
+    "pool_s0350": {
+      "relative_path": "ppo_historical_v100\\s0350.pt",
+      "sha256": "0fb2810aeb03feab872337a8cd50983908383c972a528cefb1f6517ccf899477",
+      "branch": "pool",
+      "ppo_games": 191040
+    },
+    "pool_s0360": {
+      "relative_path": "ppo_historical_v100\\s0360.pt",
+      "sha256": "7b9e029143417935451ce7d2f97d6ba1c4567ce6c185935b40e0383c683d2b13",
+      "branch": "pool",
+      "ppo_games": 196160
+    },
+    "pool_s0367": {
+      "relative_path": "ppo_historical_v100\\s0367.pt",
+      "sha256": "a781e1e54ee80428077d48f360a1850d9e986c819119f611f4a67515311a68b0",
+      "branch": "pool",
+      "ppo_games": 199744
+    },
+    "pool_s0370": {
+      "relative_path": "ppo_historical_v100\\s0370.pt",
+      "sha256": "5e3eb88922d724c35920d9351570925cd3440a38c23fc62c6c874b01dcc21db1",
+      "branch": "pool",
+      "ppo_games": 201280
+    },
+    "pool_s0380": {
+      "relative_path": "ppo_historical_v100\\s0380.pt",
+      "sha256": "dab9ce3636a0db33b41d5e4fd414916c5feaac84e1a104ca1cae755b9c6125da",
+      "branch": "pool",
+      "ppo_games": 206400
+    },
+    "pool_s0390": {
+      "relative_path": "ppo_historical_v100\\s0390.pt",
+      "sha256": "ff7ae3d73e852753e6b301364d20612f056c64146f7888e5547a346600169741",
+      "branch": "pool",
+      "ppo_games": 211520
+    },
+    "pool_s0400": {
+      "relative_path": "ppo_historical_v100\\s0400.pt",
+      "sha256": "1c23ab8fe2ad68ee7dbbd555bc6fbb9c828d10db5b3daf0d691bc75129f5fa47",
+      "branch": "pool",
+      "ppo_games": 216640
+    },
+    "pool_s0410": {
+      "relative_path": "ppo_historical_v100\\s0410.pt",
+      "sha256": "ebe0f617d1d1f5946c476b6331ac4cb20fdcafba553035f3b977cf72e3f3fd99",
+      "branch": "pool",
+      "ppo_games": 221760
+    },
+    "pool_s0420": {
+      "relative_path": "ppo_historical_v100\\s0420.pt",
+      "sha256": "470bac5e90795893a642d48de35abc221da64c7df24ab15e5dd9958601b6133a",
+      "branch": "pool",
+      "ppo_games": 226880
+    },
+    "pool_s0430": {
+      "relative_path": "ppo_historical_v100\\s0430.pt",
+      "sha256": "a27e2bc29379f26c769d79f74b896a0044b2c54a26419d868f501256d5b8cc95",
+      "branch": "pool",
+      "ppo_games": 232000
+    },
+    "pool_s0440": {
+      "relative_path": "ppo_historical_v100\\s0440.pt",
+      "sha256": "c04fd8c467388d48ea7ea00ec4dbb5df0c55539f25d1ee94158d3d22c9cd52c1",
+      "branch": "pool",
+      "ppo_games": 237120
+    },
+    "pool_s0450": {
+      "relative_path": "ppo_historical_v100\\s0450.pt",
+      "sha256": "2798fed284da12f3c0912e78b8bfe1fbf4202f77d23d93b5383565710dae4be6",
+      "branch": "pool",
+      "ppo_games": 242240
+    },
+    "pool_s0460": {
+      "relative_path": "ppo_historical_v100\\s0460.pt",
+      "sha256": "c113dd7531c4513693454b86074d90dc0113bc7c320dd92f5206b56a670c640a",
+      "branch": "pool",
+      "ppo_games": 247360
+    },
+    "pool_s0470": {
+      "relative_path": "ppo_historical_v100\\s0470.pt",
+      "sha256": "62e6c1b86a8d4aa1bfaa2e7d582ed9ce006f08759d8ef8498cacbbaded1c759b",
+      "branch": "pool",
+      "ppo_games": 252480
+    },
+    "pool_s0480": {
+      "relative_path": "ppo_historical_v100\\s0480.pt",
+      "sha256": "fe886708da926a8cf617256ba1ed92696a6422d19b25efce8f71437bb7ad16f9",
+      "branch": "pool",
+      "ppo_games": 257600
+    },
+    "pool_s0490": {
+      "relative_path": "ppo_historical_v100\\s0490.pt",
+      "sha256": "1457c24c3b83ce95ead306063cfedc3481585f5e2c905fdec3afdfbc059bf69b",
+      "branch": "pool",
+      "ppo_games": 262720
+    },
+    "pool_s0500": {
+      "relative_path": "ppo_historical_v100\\s0500.pt",
+      "sha256": "9ffc4b0872bba13086ee7674453fec98527be25604329e0b87e8de094db80ded",
+      "branch": "pool",
+      "ppo_games": 267840
+    },
+    "pool_s0510": {
+      "relative_path": "ppo_historical_v100\\s0510.pt",
+      "sha256": "aada20db9a702d70dd87ce15af32ff2c469e26f8d2dd96bd77525eeafd061ca5",
+      "branch": "pool",
+      "ppo_games": 272960
+    },
+    "pool_s0520": {
+      "relative_path": "ppo_historical_v100\\s0520.pt",
+      "sha256": "749d14d686cb3734d34eca67b41b1e0cbd9b65ded660daf7993be7ffab66fb58",
+      "branch": "pool",
+      "ppo_games": 278080
+    },
+    "pool_s0530": {
+      "relative_path": "ppo_historical_v100\\s0530.pt",
+      "sha256": "cdc6a1a79a05bdd9f11130ee7cef9cb6375e996606bd1894ae7db00de1dea81e",
+      "branch": "pool",
+      "ppo_games": 283200
+    },
+    "pool_s0540": {
+      "relative_path": "ppo_historical_v100\\s0540.pt",
+      "sha256": "7e425e2d05f32e75d593f430c74d0194235e80d3786576ea29a2b75e8872b389",
+      "branch": "pool",
+      "ppo_games": 288320
+    },
+    "pool_s0550": {
+      "relative_path": "ppo_historical_v100\\s0550.pt",
+      "sha256": "1595835facc0b4035df5f6544fb2a54f14773eb299d26c6d5b47bee23f57993f",
+      "branch": "pool",
+      "ppo_games": 293440
+    },
+    "pool_s0560": {
+      "relative_path": "ppo_historical_v100\\s0560.pt",
+      "sha256": "a6d04578fecf78127344e97dbf23522c6772c90edb7b80bca723c0ce61a26c89",
+      "branch": "pool",
+      "ppo_games": 298560
+    },
+    "pool_s0563": {
+      "relative_path": "ppo_historical_v100\\s0563.pt",
+      "sha256": "dfaedbecff6638093b4f5876cbb25a8a7554553cbfda54149c23b1728c8825be",
+      "branch": "pool",
+      "ppo_games": 300096
+    },
+    "pool_s0570": {
+      "relative_path": "ppo_historical_v100\\s0570.pt",
+      "sha256": "57b328fa0b80b7f9a7edff64858a682d57543ca2eb9895704996ccc9d23391f8",
+      "branch": "pool",
+      "ppo_games": 303680
+    },
+    "pool_s0580": {
+      "relative_path": "ppo_historical_v100\\s0580.pt",
+      "sha256": "b88305bf296cb6d679abe4530f4b888067a7b4515709cf60d6b3948c3fea4164",
+      "branch": "pool",
+      "ppo_games": 308800
+    },
+    "pool_s0590": {
+      "relative_path": "ppo_historical_v100\\s0590.pt",
+      "sha256": "f29925f4d192b13f2d938d1535ddd37b9a05c739d445a62483f2abdcf5cc5856",
+      "branch": "pool",
+      "ppo_games": 313920
+    },
+    "pool_s0600": {
+      "relative_path": "ppo_historical_v100\\s0600.pt",
+      "sha256": "6e8daffb77ee6a3fadc174e10d64b388518b65f46e96a36f5dff7230c4ec4237",
+      "branch": "pool",
+      "ppo_games": 319040
+    },
+    "pool_s0610": {
+      "relative_path": "ppo_historical_v100\\s0610.pt",
+      "sha256": "ca7db6586bb4ca748e1e193c14a9ecbcddd1ec0ec6beae185269908bd15a7754",
+      "branch": "pool",
+      "ppo_games": 324160
+    },
+    "pool_s0620": {
+      "relative_path": "ppo_historical_v100\\s0620.pt",
+      "sha256": "7766da34b846d7eb4a63106f1e58371227a83a21ca3f93d91e1f52e59d8d6e2e",
+      "branch": "pool",
+      "ppo_games": 329280
+    },
+    "pool_s0630": {
+      "relative_path": "ppo_historical_v100\\s0630.pt",
+      "sha256": "9ea0b85537d8a6d92df7c6adc6e4ab08bbe74f72e2d594ed26bd3af81a758f06",
+      "branch": "pool",
+      "ppo_games": 334400
+    },
+    "pool_s0640": {
+      "relative_path": "ppo_historical_v100\\s0640.pt",
+      "sha256": "222c05a7df28395698ada0d8b3448506fab20692939418c84f6c14a96a468d16",
+      "branch": "pool",
+      "ppo_games": 339520
+    },
+    "pool_s0650": {
+      "relative_path": "ppo_historical_v100\\s0650.pt",
+      "sha256": "394a8222493c43debc3f67d825bbf18838051a5197f820e2c556f5c63228086b",
+      "branch": "pool",
+      "ppo_games": 344640
+    },
+    "pool_s0660": {
+      "relative_path": "ppo_historical_v100\\s0660.pt",
+      "sha256": "c8b50d89e39884c46216ab719e083b26df7aab64a93f67368e54aeacb65f4923",
+      "branch": "pool",
+      "ppo_games": 349760
+    },
+    "pool_s0670": {
+      "relative_path": "ppo_historical_v100\\s0670.pt",
+      "sha256": "395bc96513710670d0d5f2b4a57275279fd487f12efb7daf987ba50c1d8b64fc",
+      "branch": "pool",
+      "ppo_games": 354880
+    },
+    "pool_s0680": {
+      "relative_path": "ppo_historical_v100\\s0680.pt",
+      "sha256": "09f8d91d1f00f43cd923310f00a88bb213d03fc56661f6c804ca6f562c7b90be",
+      "branch": "pool",
+      "ppo_games": 360000
+    },
+    "pool_s0690": {
+      "relative_path": "ppo_historical_v100\\s0690.pt",
+      "sha256": "fce814febb9abe7ddf9ed5662fdea5ee84f15c622945152d2c1b883b601a72b1",
+      "branch": "pool",
+      "ppo_games": 365120
+    },
+    "pool_s0700": {
+      "relative_path": "ppo_historical_v100\\s0700.pt",
+      "sha256": "7d0bac0c94ba9ee13ce8d92b1f862200a6abc2271b7bc43956017dea4f54e032",
+      "branch": "pool",
+      "ppo_games": 370240
+    },
+    "pool_s0710": {
+      "relative_path": "ppo_historical_v100\\s0710.pt",
+      "sha256": "152165f5c6bcd42e69a4987ee8062ea172d6d23098a3fbdb44d2e965dafc2b68",
+      "branch": "pool",
+      "ppo_games": 375360
+    },
+    "pool_s0720": {
+      "relative_path": "ppo_historical_v100\\s0720.pt",
+      "sha256": "d6a33ff09a025a28b3f35ca2031319f6df809c33d0f4524399c63621c77a0c18",
+      "branch": "pool",
+      "ppo_games": 380480
+    },
+    "pool_s0730": {
+      "relative_path": "ppo_historical_v100\\s0730.pt",
+      "sha256": "0c8332411f244cd7bd51b5a022570ec9bbd1e33b9f9dacea9da4f60581551ab8",
+      "branch": "pool",
+      "ppo_games": 385600
+    },
+    "pool_s0740": {
+      "relative_path": "ppo_historical_v100\\s0740.pt",
+      "sha256": "505ee7e75818d3dfa479e1d5ab32027831b964c99c1efb834a10a587f57d1161",
+      "branch": "pool",
+      "ppo_games": 390720
+    },
+    "pool_s0750": {
+      "relative_path": "ppo_historical_v100\\s0750.pt",
+      "sha256": "3d3e37176b47e0d3f9e39d03d3c104c5485e64ca5dfd4e38fb4a63e4c7ac5c6a",
+      "branch": "pool",
+      "ppo_games": 395840
+    },
+    "pool_s0758": {
+      "relative_path": "ppo_historical_v100\\s0758.pt",
+      "sha256": "018ce206131e4576719ac36100af5e59f1b0b0ac783587f8e69b206f174e86ec",
+      "branch": "pool",
+      "ppo_games": 399936
+    },
+    "pool_s0760": {
+      "relative_path": "ppo_historical_v100\\s0760.pt",
+      "sha256": "b11ef21beb48e4acda9b318d1b884eda0d5f344350b25446c7ea74185baa2a51",
+      "branch": "pool",
+      "ppo_games": 400960
+    },
+    "pool_s0770": {
+      "relative_path": "ppo_historical_v100\\s0770.pt",
+      "sha256": "b6f28ce7e608b38666a57f5de175b047649d46f6ef73c5550215248a44287105",
+      "branch": "pool",
+      "ppo_games": 406080
+    },
+    "pool_s0780": {
+      "relative_path": "ppo_historical_v100\\s0780.pt",
+      "sha256": "82e635161b8dc33919b6fd45122d6e8a83b229a9920f7708be055a09c727735c",
+      "branch": "pool",
+      "ppo_games": 411200
+    },
+    "pool_s0790": {
+      "relative_path": "ppo_historical_v100\\s0790.pt",
+      "sha256": "1bbdfbb95af209c6a93d34844bd264e40deadef9b7a54b8bf9c169062d7ee694",
+      "branch": "pool",
+      "ppo_games": 416320
+    },
+    "pool_s0800": {
+      "relative_path": "ppo_historical_v100\\s0800.pt",
+      "sha256": "5c13e9b67e7ce89d851d91cf4d9acd944fb83e84c8528b12cdf131ab2dd4694d",
+      "branch": "pool",
+      "ppo_games": 421440
+    },
+    "pool_s0810": {
+      "relative_path": "ppo_historical_v100\\s0810.pt",
+      "sha256": "3272e8224d6e1ffd0bbb3e26b4d4652a753e111c18aad0651973fd1d745668f7",
+      "branch": "pool",
+      "ppo_games": 426560
+    },
+    "pool_s0820": {
+      "relative_path": "ppo_historical_v100\\s0820.pt",
+      "sha256": "900285a5d8e772318bc86a34e22c9219bce833849e41cde2d5df51229f45c1b6",
+      "branch": "pool",
+      "ppo_games": 431680
+    },
+    "pool_s0830": {
+      "relative_path": "ppo_historical_v100\\s0830.pt",
+      "sha256": "d69a999a3e9848b3a064fc4a7637010b7500770eb8bb40d933741fe690c82b46",
+      "branch": "pool",
+      "ppo_games": 436800
+    },
+    "pool_s0840": {
+      "relative_path": "ppo_historical_v100\\s0840.pt",
+      "sha256": "da270096c9c1e63ec7ab834ae3a997c0f63f4691814dfa1e85b6a8b1c1092957",
+      "branch": "pool",
+      "ppo_games": 441920
+    },
+    "pool_s0850": {
+      "relative_path": "ppo_historical_v100\\s0850.pt",
+      "sha256": "6b0ac576181931586bfe2ef9e2ad98c5fea77a52ade866a62527f2b9dc1574a9",
+      "branch": "pool",
+      "ppo_games": 447040
+    },
+    "pool_s0860": {
+      "relative_path": "ppo_historical_v100\\s0860.pt",
+      "sha256": "2631d2b14c0b5daae5a7f8c53902c4143111e6375a5de23831a4a941318bcedb",
+      "branch": "pool",
+      "ppo_games": 452160
+    },
+    "pool_s0870": {
+      "relative_path": "ppo_historical_v100\\s0870.pt",
+      "sha256": "c8abc015cb8b82eaf613f456539fca4d21f2d74e6d653d04278c1f65780a6456",
+      "branch": "pool",
+      "ppo_games": 457280
+    },
+    "pool_s0880": {
+      "relative_path": "ppo_historical_v100\\s0880.pt",
+      "sha256": "fb9e12bc39b7c2f0153347dfdceb5a88c3052880c90f5ade7128aae310f19cf0",
+      "branch": "pool",
+      "ppo_games": 462400
+    },
+    "pool_s0890": {
+      "relative_path": "ppo_historical_v100\\s0890.pt",
+      "sha256": "85f5fc6258bc49b1ef688d9abba1fb877483953f3c4ae7fb507653a4ff2fe2a2",
+      "branch": "pool",
+      "ppo_games": 467520
+    },
+    "pool_s0900": {
+      "relative_path": "ppo_historical_v100\\s0900.pt",
+      "sha256": "b84d771d42b0788659933287ce7c992744a963898eb18cf3bd1d6cc29a511088",
+      "branch": "pool",
+      "ppo_games": 472640
+    },
+    "pool_s0910": {
+      "relative_path": "ppo_historical_v100\\s0910.pt",
+      "sha256": "57eedad94b562b3e752033fd773e80f46a0069d6c2778ca7d9d87973273f73c6",
+      "branch": "pool",
+      "ppo_games": 477760
+    },
+    "pool_s0920": {
+      "relative_path": "ppo_historical_v100\\s0920.pt",
+      "sha256": "678370ed1116187d2e26e53332de0afb45e99df627e060bd54a203fa084456c2",
+      "branch": "pool",
+      "ppo_games": 482880
+    },
+    "pool_s0930": {
+      "relative_path": "ppo_historical_v100\\s0930.pt",
+      "sha256": "2b70f136bf7d1b3e96f20535f69e0d444a28a83ac32ce79e8807f257dd48abb4",
+      "branch": "pool",
+      "ppo_games": 488000
+    },
+    "pool_s0940": {
+      "relative_path": "ppo_historical_v100\\s0940.pt",
+      "sha256": "23343caac1b1d0f0a93d19ea6c2e8621507de02b1fe134687ea7cb014169009a",
+      "branch": "pool",
+      "ppo_games": 493120
+    },
+    "pool_s0950": {
+      "relative_path": "ppo_historical_v100\\s0950.pt",
+      "sha256": "9c793cc2c3526a029a6a14cba97716c7ec4499661b2cb2cd2d480d243befe730",
+      "branch": "pool",
+      "ppo_games": 498240
+    },
+    "pool_s0953": {
+      "relative_path": "ppo_historical_v100\\s0953.pt",
+      "sha256": "dc31b7d52c37ac1ef31e44abb36d90a84958ea61533c9ddb70979e9945c4c1aa",
+      "branch": "pool",
+      "ppo_games": 499776
+    },
+    "pool_s0960": {
+      "relative_path": "ppo_historical_v100\\s0960.pt",
+      "sha256": "4d8bf70962befb8d1e4c63aee872c7bb5ae3b40d85eff52b48b9b8f2f8c4aa71",
+      "branch": "pool",
+      "ppo_games": 503360
+    },
+    "pool_s0970": {
+      "relative_path": "ppo_historical_v100\\s0970.pt",
+      "sha256": "89a4b9415e02d0f3bfed3dba866e39aeb694732edc67686730c5fb8d005cf18c",
+      "branch": "pool",
+      "ppo_games": 508480
+    },
+    "pool_s0980": {
+      "relative_path": "ppo_historical_v100\\s0980.pt",
+      "sha256": "e1cbceeb379073b6d600c6d7b1b2d083cefdf40e7f4220c9e48d4cf62e15f356",
+      "branch": "pool",
+      "ppo_games": 513600
+    },
+    "pool_s0990": {
+      "relative_path": "ppo_historical_v100\\s0990.pt",
+      "sha256": "c880f6d97060904bf36c8d5d5c5d3960031606146ecf982fd79c046cb811930f",
+      "branch": "pool",
+      "ppo_games": 518720
+    },
+    "pool_s1000": {
+      "relative_path": "ppo_historical_v100\\s1000.pt",
+      "sha256": "f724ffd28294cce740c0daefe4d6648c465b17f9493a6e2cebfc8ef480d63ef1",
+      "branch": "pool",
+      "ppo_games": 523840
+    },
+    "pool_s1010": {
+      "relative_path": "ppo_historical_v100\\s1010.pt",
+      "sha256": "2d5d9c6551e8179aaebf315ef396e6671beb8d345a6e20a76be374bc22f287da",
+      "branch": "pool",
+      "ppo_games": 528960
+    },
+    "pool_s1020": {
+      "relative_path": "ppo_historical_v100\\s1020.pt",
+      "sha256": "1fb7e6b37aadf6400f9a0fa0dbbb678dc80621c64ca70bcb82b3b8cc5fe4bece",
+      "branch": "pool",
+      "ppo_games": 534080
+    },
+    "pool_s1030": {
+      "relative_path": "ppo_historical_v100\\s1030.pt",
+      "sha256": "6e4f57b42c0c4e637fe1fdb179bfb50859c8d58d07387891f3a0ec72d8dbf000",
+      "branch": "pool",
+      "ppo_games": 539200
+    },
+    "pool_s1040": {
+      "relative_path": "ppo_historical_v100\\s1040.pt",
+      "sha256": "a3cd7770d27598ead93b766890c0919286c1fca36fc1ab66900235cc4e311ba1",
+      "branch": "pool",
+      "ppo_games": 544320
+    },
+    "pool_s1050": {
+      "relative_path": "ppo_historical_v100\\s1050.pt",
+      "sha256": "d15c4ea9744be9394b07db5a7cdee954d87e366fb3c1b08f0025da92864b15a4",
+      "branch": "pool",
+      "ppo_games": 549440
+    },
+    "pool_s1060": {
+      "relative_path": "ppo_historical_v100\\s1060.pt",
+      "sha256": "08a64d1fc9d5eac7c0a1d1c69c65bf6f1fabb7ef3941a93463d00d0f482108c7",
+      "branch": "pool",
+      "ppo_games": 554560
+    },
+    "pool_s1070": {
+      "relative_path": "ppo_historical_v100\\s1070.pt",
+      "sha256": "19b7cb7cea8026c480fdce88934e5f46c34dc706d6cd34dbe14e9088c5d72c2c",
+      "branch": "pool",
+      "ppo_games": 559680
+    },
+    "pool_s1080": {
+      "relative_path": "ppo_historical_v100\\s1080.pt",
+      "sha256": "2545437f7d2926eec59029eba46a079440f6fb8d6358d5c254ef1dfb5f51669e",
+      "branch": "pool",
+      "ppo_games": 564800
+    },
+    "pool_s1090": {
+      "relative_path": "ppo_historical_v100\\s1090.pt",
+      "sha256": "a2cb6cc400123ffbb592ead1e7826343b707be370779974038b3ecfd2f1b85c3",
+      "branch": "pool",
+      "ppo_games": 569920
+    },
+    "pool_s1100": {
+      "relative_path": "ppo_historical_v100\\s1100.pt",
+      "sha256": "184e35f285ff27c7d5eafe80df4c1cfa252c04029325b0215ffb0ad1f1770cb9",
+      "branch": "pool",
+      "ppo_games": 575040
+    },
+    "pool_s1110": {
+      "relative_path": "ppo_historical_v100\\s1110.pt",
+      "sha256": "d059a37b0fee96852765d353a0af8ed8795e61237676805e4339e17c3b386248",
+      "branch": "pool",
+      "ppo_games": 580160
+    },
+    "pool_s1120": {
+      "relative_path": "ppo_historical_v100\\s1120.pt",
+      "sha256": "4a7fe12fb7b593696c0880171de81c3d02339ffb131cbd0a1ca214c063104fe2",
+      "branch": "pool",
+      "ppo_games": 585280
+    },
+    "pool_s1130": {
+      "relative_path": "ppo_historical_v100\\s1130.pt",
+      "sha256": "852c1aed9857a30c779a9f65db2e7a7c681e9d1f2de435efd045c0190bbda189",
+      "branch": "pool",
+      "ppo_games": 590400
+    },
+    "pool_s1140": {
+      "relative_path": "ppo_historical_v100\\s1140.pt",
+      "sha256": "4fb0c0b6cc46f69d484759cf708f406017775963b4b93c678582b0c46cdcbe49",
+      "branch": "pool",
+      "ppo_games": 595520
+    },
+    "pool_s1149": {
+      "relative_path": "ppo_historical_v100\\s1149.pt",
+      "sha256": "bdd6a727924d7a4a7c581800f99738def1663a6c16247f5679b37a0bf7489f2c",
+      "branch": "pool",
+      "ppo_games": 600128
+    }
+  },
+  "evaluator": "exact-puzzle-uci-lines-v1"
+}

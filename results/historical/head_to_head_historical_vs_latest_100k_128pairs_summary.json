@@ -1,0 +1,13 @@
+{
+  "comparison": "historical 100K vs latest-only 100K",
+  "wins": 98,
+  "draws": 62,
+  "losses": 96,
+  "truncated": 0,
+  "complete_pairs": 128,
+  "paired_historical_score": 0.50390625,
+  "paired_bootstrap_95pct_ci": [
+    0.453125,
+    0.552734375
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "pairs_per_match": 256,
+  "matches": {
+    "historical_600k_vs_latest_600k": {
+      "wins": 208,
+      "draws": 87,
+      "losses": 217,
+      "truncated": 0,
+      "total_games": 512,
+      "completed_games": 512,
+      "expected_games": 512,
+      "score_completed": 0.49121,
+      "complete_pairs": 256,
+      "ci95_paired": [
+        0.45505,
+        0.52734
+      ]
+    },
+    "historical_600k_vs_historical_400k": {
+      "wins": 201,
+      "draws": 102,
+      "losses": 209,
+      "truncated": 0,
+      "total_games": 512,
+      "completed_games": 512,
+      "expected_games": 512,
+      "score_completed": 0.49219,
+      "complete_pairs": 256,
+      "ci95_paired": [
+        0.4541,
+        0.53125
+      ]
+    },
+    "latest_600k_vs_latest_400k": {
+      "wins": 212,
+      "draws": 108,
+      "losses": 192,
+      "truncated": 0,
+      "total_games": 512,
+      "completed_games": 512,
+      "expected_games": 512,
+      "score_completed": 0.51953,
+      "complete_pairs": 256,
+      "ci95_paired": [
+        0.48145,
+        0.55957
+      ]
+    },
+    "historical_600k_vs_historical_100k": {
+      "wins": 214,
+      "draws": 88,
+      "losses": 210,
+      "truncated": 0,
+      "total_games": 512,
+      "completed_games": 512,
+      "expected_games": 512,
+      "score_completed": 0.50391,
+      "complete_pairs": 256,
+      "ci95_paired": [
+        0.46387,
+        0.54395
+      ]
+    },
+    "latest_600k_vs_latest_100k": {
+      "wins": 220,
+      "draws": 107,
+      "losses": 185,
+      "truncated": 0,
+      "total_games": 512,
+      "completed_games": 512,
+      "expected_games": 512,
+      "score_completed": 0.53418,
+      "complete_pairs": 256,
+      "ci95_paired": [
+        0.49414,
+        0.57227
+      ]
+    },
+    "historical_600k_vs_original_v100": {
+      "wins": 218,
+      "draws": 135,
+      "losses": 159,
+      "truncated": 0,
+      "total_games": 512,
+      "completed_games": 512,
+      "expected_games": 512,
+      "score_completed": 0.55762,
+      "complete_pairs": 256,
+      "ci95_paired": [
+        0.52051,
+        0.59473
+      ]
+    },
+    "latest_600k_vs_original_v100": {
+      "wins": 227,
+      "draws": 113,
+      "losses": 172,
+      "truncated": 0,
+      "total_games": 512,
+      "completed_games": 512,
+      "expected_games": 512,
+      "score_completed": 0.55371,
+      "complete_pairs": 256,
+      "ci95_paired": [
+        0.51465,
+        0.59082
+      ]
+    },
+    "historical_600k_vs_v0": {
+      "wins": 239,
+      "draws": 119,
+      "losses": 154,
+      "truncated": 0,
+      "total_games": 512,
+      "completed_games": 512,
+      "expected_games": 512,
+      "score_completed": 0.58301,
+      "complete_pairs": 256,
+      "ci95_paired": [
+        0.54492,
+        0.62207
+      ]
+    },
+    "latest_600k_vs_v0": {
+      "wins": 235,
+      "draws": 128,
+      "losses": 149,
+      "truncated": 0,
+      "total_games": 512,
+      "completed_games": 512,
+      "expected_games": 512,
+      "score_completed": 0.58398,
+      "complete_pairs": 256,
+      "ci95_paired": [
+        0.54688,
+        0.61914
+      ]
+    }
+  }
+}

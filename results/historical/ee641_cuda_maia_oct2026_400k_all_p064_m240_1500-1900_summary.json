@@ -1,0 +1,644 @@
+{
+  "schema": 1,
+  "pairs_per_match": 64,
+  "matches": {
+    "v0_vs_maia_1500": {
+      "wins": 47,
+      "draws": 44,
+      "losses": 37,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.53906,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.47266,
+        0.60156
+      ]
+    },
+    "original_v100_vs_maia_1500": {
+      "wins": 45,
+      "draws": 36,
+      "losses": 47,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.49219,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.42578,
+        0.55859
+      ]
+    },
+    "latest_37k_vs_maia_1500": {
+      "wins": 51,
+      "draws": 41,
+      "losses": 36,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.55859,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.4999,
+        0.62109
+      ]
+    },
+    "historical_37k_vs_maia_1500": {
+      "wins": 47,
+      "draws": 36,
+      "losses": 45,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.50781,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.44531,
+        0.57031
+      ]
+    },
+    "latest_50k_vs_maia_1500": {
+      "wins": 60,
+      "draws": 40,
+      "losses": 28,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.625,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.55859,
+        0.69531
+      ]
+    },
+    "historical_50k_vs_maia_1500": {
+      "wins": 52,
+      "draws": 33,
+      "losses": 43,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.53516,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.46484,
+        0.60156
+      ]
+    },
+    "latest_75k_vs_maia_1500": {
+      "wins": 62,
+      "draws": 23,
+      "losses": 43,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.57422,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.50391,
+        0.64453
+      ]
+    },
+    "historical_75k_vs_maia_1500": {
+      "wins": 58,
+      "draws": 32,
+      "losses": 38,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.57812,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.50781,
+        0.65234
+      ]
+    },
+    "latest_100k_vs_maia_1500": {
+      "wins": 50,
+      "draws": 41,
+      "losses": 37,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.55078,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.47656,
+        0.625
+      ]
+    },
+    "historical_100k_vs_maia_1500": {
+      "wins": 49,
+      "draws": 33,
+      "losses": 46,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.51172,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.44131,
+        0.58984
+      ]
+    },
+    "latest_150k_vs_maia_1500": {
+      "wins": 56,
+      "draws": 32,
+      "losses": 40,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.5625,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.48828,
+        0.63672
+      ]
+    },
+    "historical_150k_vs_maia_1500": {
+      "wins": 67,
+      "draws": 31,
+      "losses": 30,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.64453,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.56641,
+        0.71484
+      ]
+    },
+    "latest_200k_vs_maia_1500": {
+      "wins": 47,
+      "draws": 36,
+      "losses": 45,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.50781,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.44141,
+        0.57422
+      ]
+    },
+    "historical_200k_vs_maia_1500": {
+      "wins": 66,
+      "draws": 28,
+      "losses": 34,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.625,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.55469,
+        0.69141
+      ]
+    },
+    "latest_300k_vs_maia_1500": {
+      "wins": 69,
+      "draws": 22,
+      "losses": 37,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.625,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.54287,
+        0.70703
+      ]
+    },
+    "historical_300k_vs_maia_1500": {
+      "wins": 59,
+      "draws": 36,
+      "losses": 33,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.60156,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.53516,
+        0.67188
+      ]
+    },
+    "latest_400k_vs_maia_1500": {
+      "wins": 61,
+      "draws": 25,
+      "losses": 42,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.57422,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.49609,
+        0.64453
+      ]
+    },
+    "historical_400k_vs_maia_1500": {
+      "wins": 65,
+      "draws": 36,
+      "losses": 27,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.64844,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.57812,
+        0.71094
+      ]
+    },
+    "v0_vs_maia_1900": {
+      "wins": 29,
+      "draws": 33,
+      "losses": 66,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.35547,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.28125,
+        0.42969
+      ]
+    },
+    "original_v100_vs_maia_1900": {
+      "wins": 31,
+      "draws": 50,
+      "losses": 47,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.4375,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.37109,
+        0.5
+      ]
+    },
+    "latest_37k_vs_maia_1900": {
+      "wins": 43,
+      "draws": 43,
+      "losses": 42,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.50391,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.4375,
+        0.57031
+      ]
+    },
+    "historical_37k_vs_maia_1900": {
+      "wins": 50,
+      "draws": 38,
+      "losses": 40,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.53906,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.47266,
+        0.60547
+      ]
+    },
+    "latest_50k_vs_maia_1900": {
+      "wins": 47,
+      "draws": 36,
+      "losses": 45,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.50781,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.44531,
+        0.56641
+      ]
+    },
+    "historical_50k_vs_maia_1900": {
+      "wins": 52,
+      "draws": 31,
+      "losses": 45,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.52734,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.45703,
+        0.59766
+      ]
+    },
+    "latest_75k_vs_maia_1900": {
+      "wins": 48,
+      "draws": 35,
+      "losses": 45,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.51172,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.44141,
+        0.58203
+      ]
+    },
+    "historical_75k_vs_maia_1900": {
+      "wins": 49,
+      "draws": 34,
+      "losses": 45,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.51562,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.43359,
+        0.58984
+      ]
+    },
+    "latest_100k_vs_maia_1900": {
+      "wins": 54,
+      "draws": 31,
+      "losses": 43,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.54297,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.46484,
+        0.61719
+      ]
+    },
+    "historical_100k_vs_maia_1900": {
+      "wins": 51,
+      "draws": 32,
+      "losses": 45,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.52344,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.44922,
+        0.59766
+      ]
+    },
+    "latest_150k_vs_maia_1900": {
+      "wins": 43,
+      "draws": 37,
+      "losses": 48,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.48047,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.41406,
+        0.54688
+      ]
+    },
+    "historical_150k_vs_maia_1900": {
+      "wins": 46,
+      "draws": 34,
+      "losses": 48,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.49219,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.43359,
+        0.55469
+      ]
+    },
+    "latest_200k_vs_maia_1900": {
+      "wins": 46,
+      "draws": 27,
+      "losses": 55,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.46484,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.38672,
+        0.54688
+      ]
+    },
+    "historical_200k_vs_maia_1900": {
+      "wins": 46,
+      "draws": 39,
+      "losses": 43,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.51172,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.44141,
+        0.58594
+      ]
+    },
+    "latest_300k_vs_maia_1900": {
+      "wins": 48,
+      "draws": 26,
+      "losses": 54,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.47656,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.39844,
+        0.55469
+      ]
+    },
+    "historical_300k_vs_maia_1900": {
+      "wins": 38,
+      "draws": 41,
+      "losses": 49,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.45703,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.39062,
+        0.51963
+      ]
+    },
+    "latest_400k_vs_maia_1900": {
+      "wins": 44,
+      "draws": 44,
+      "losses": 40,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.51562,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.44922,
+        0.57422
+      ]
+    },
+    "historical_400k_vs_maia_1900": {
+      "wins": 46,
+      "draws": 44,
+      "losses": 38,
+      "truncated": 0,
+      "total_games": 128,
+      "completed_games": 128,
+      "expected_games": 128,
+      "score_completed": 0.53125,
+      "complete_pairs": 64,
+      "ci95_paired": [
+        0.46094,
+        0.59766
+      ]
+    }
+  },
+  "comparisons": {
+    "historical_400k_minus_latest_400k_vs_maia_1500": {
+      "matched_opening_pairs": 64,
+      "score_delta": 0.07422,
+      "ci95_paired_difference": [
+        -0.01953,
+        0.16797
+      ]
+    },
+    "historical_400k_minus_historical_100k_vs_maia_1500": {
+      "matched_opening_pairs": 64,
+      "score_delta": 0.13672,
+      "ci95_paired_difference": [
+        0.03906,
+        0.22656
+      ]
+    },
+    "latest_400k_minus_latest_100k_vs_maia_1500": {
+      "matched_opening_pairs": 64,
+      "score_delta": 0.02344,
+      "ci95_paired_difference": [
+        -0.08594,
+        0.12891
+      ]
+    },
+    "historical_400k_minus_original_v100_vs_maia_1500": {
+      "matched_opening_pairs": 64,
+      "score_delta": 0.15625,
+      "ci95_paired_difference": [
+        0.07412,
+        0.23438
+      ]
+    },
+    "latest_400k_minus_original_v100_vs_maia_1500": {
+      "matched_opening_pairs": 64,
+      "score_delta": 0.08203,
+      "ci95_paired_difference": [
+        -0.0001,
+        0.16406
+      ]
+    },
+    "historical_100k_minus_latest_100k_vs_maia_1500": {
+      "matched_opening_pairs": 64,
+      "score_delta": -0.03906,
+      "ci95_paired_difference": [
+        -0.12891,
+        0.05469
+      ]
+    },
+    "historical_400k_minus_latest_400k_vs_maia_1900": {
+      "matched_opening_pairs": 64,
+      "score_delta": 0.01562,
+      "ci95_paired_difference": [
+        -0.06641,
+        0.10156
+      ]
+    },
+    "historical_400k_minus_historical_100k_vs_maia_1900": {
+      "matched_opening_pairs": 64,
+      "score_delta": 0.00781,
+      "ci95_paired_difference": [
+        -0.09375,
+        0.10557
+      ]
+    },
+    "latest_400k_minus_latest_100k_vs_maia_1900": {
+      "matched_opening_pairs": 64,
+      "score_delta": -0.02734,
+      "ci95_paired_difference": [
+        -0.13281,
+        0.07822
+      ]
+    },
+    "historical_400k_minus_original_v100_vs_maia_1900": {
+      "matched_opening_pairs": 64,
+      "score_delta": 0.09375,
+      "ci95_paired_difference": [
+        -0.00791,
+        0.19531
+      ]
+    },
+    "latest_400k_minus_original_v100_vs_maia_1900": {
+      "matched_opening_pairs": 64,
+      "score_delta": 0.07812,
+      "ci95_paired_difference": [
+        -0.01182,
+        0.16797
+      ]
+    },
+    "historical_100k_minus_latest_100k_vs_maia_1900": {
+      "matched_opening_pairs": 64,
+      "score_delta": -0.01953,
+      "ci95_paired_difference": [
+        -0.11729,
+        0.07812
+      ]
+    }
+  }
+}

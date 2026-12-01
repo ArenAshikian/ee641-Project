@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 import chess
 
-from chess_rl.ppo_train import rollout_game
+from chess_rl.training.ppo import rollout_game
 
 
 class TestTerminalBeforeLearner(unittest.TestCase):
@@ -13,8 +13,8 @@ class TestTerminalBeforeLearner(unittest.TestCase):
         board = chess.Board()
         for uci in ('f2f3', 'e7e5', 'g2g4'):
             board.push_uci(uci)
-        with patch('chess_rl.ppo_train.board_from_opening', return_value=board), \
-             patch('chess_rl.ppo_train.one_move', return_value=(chess.Move.from_uci('d8h4'), None)):
+        with patch('chess_rl.training.ppo.board_from_opening', return_value=board), \
+             patch('chess_rl.training.ppo.one_move', return_value=(chess.Move.from_uci('d8h4'), None)):
             samples, result = rollout_game(None, None, (), chess.WHITE, 'cpu', max_plies=20)
         self.assertEqual(samples, [])
         self.assertTrue(result['terminated'])
@@ -27,7 +27,7 @@ class TestTerminalBeforeLearner(unittest.TestCase):
         board = chess.Board()
         for uci in ('f2f3', 'e7e5', 'g2g4', 'd8h4'):
             board.push_uci(uci)
-        with patch('chess_rl.ppo_train.board_from_opening', return_value=board):
+        with patch('chess_rl.training.ppo.board_from_opening', return_value=board):
             samples, result = rollout_game(None, None, (), chess.WHITE, 'cpu', max_plies=20)
         self.assertEqual(samples, [])
         self.assertTrue(result['terminated'])

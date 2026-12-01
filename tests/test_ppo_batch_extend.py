@@ -1,6 +1,6 @@
 """Safe long-run continuation configuration checks (no GPU training)."""
 import unittest
-from chess_rl import ppo_batch_continue as c
+from chess_rl.training import latest as c
 
 class TestLongContinuation(unittest.TestCase):
     def test_target_count_and_milestones(self):

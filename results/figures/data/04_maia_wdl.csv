@@ -1,0 +1,16 @@
+model,result,percent
+v0,wins,25.87890625
+early17k,wins,30.76171875
+ppo100k,wins,34.27734375
+latest600k,wins,36.71875
+pool600k,wins,36.03515625
+v0,draws,28.80859375
+early17k,draws,32.32421875
+ppo100k,draws,29.6875
+latest600k,draws,29.58984375
+pool600k,draws,26.85546875
+v0,losses,45.3125
+early17k,losses,36.9140625
+ppo100k,losses,36.03515625
+latest600k,losses,33.69140625
+pool600k,losses,37.109375

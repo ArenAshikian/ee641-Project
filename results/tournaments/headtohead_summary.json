@@ -1,0 +1,220 @@
+{
+  "comparisons_exploratory": [
+    {
+      "all_pair_score_bounds": [
+        0.5107421875,
+        0.5107421875
+      ],
+      "ci95": [
+        0.47265625,
+        0.5478515625
+      ],
+      "completed_pairs": 256,
+      "expected_pairs": 256,
+      "exploratory": true,
+      "matchup": "latest600k_vs_ppo100k",
+      "score": 0.5107421875
+    },
+    {
+      "all_pair_score_bounds": [
+        0.5166015625,
+        0.5166015625
+      ],
+      "ci95": [
+        0.474609375,
+        0.5576171875
+      ],
+      "completed_pairs": 256,
+      "expected_pairs": 256,
+      "exploratory": true,
+      "matchup": "latest600k_vs_pool600k",
+      "score": 0.5166015625
+    },
+    {
+      "all_pair_score_bounds": [
+        0.5546875,
+        0.5546875
+      ],
+      "ci95": [
+        0.517578125,
+        0.591796875
+      ],
+      "completed_pairs": 256,
+      "expected_pairs": 256,
+      "exploratory": true,
+      "matchup": "latest600k_vs_early17k",
+      "score": 0.5546875
+    },
+    {
+      "all_pair_score_bounds": [
+        0.5673828125,
+        0.5673828125
+      ],
+      "ci95": [
+        0.5302734375,
+        0.6044921875
+      ],
+      "completed_pairs": 256,
+      "expected_pairs": 256,
+      "exploratory": true,
+      "matchup": "latest600k_vs_v0",
+      "score": 0.5673828125
+    }
+  ],
+  "complete": true,
+  "models_or_matchups": [
+    {
+      "by_candidate_color": {
+        "black": {
+          "games": 256,
+          "score": 0.5078125
+        },
+        "white": {
+          "games": 256,
+          "score": 0.513671875
+        }
+      },
+      "candidate": "latest600k",
+      "ci95_opening_bootstrap": [
+        0.4736328125,
+        0.548828125
+      ],
+      "completed_game_score": 0.5107421875,
+      "completed_games": 512,
+      "draws": 119,
+      "experiment": "headtohead",
+      "fully_completed_pairs": 256,
+      "losses": 191,
+      "mean_wall_seconds": 0.3491498046875,
+      "median_additional_plies": 75.0,
+      "opponent": "ppo100k",
+      "paired_opening_score": 0.5107421875,
+      "recorded_games": 512,
+      "scheduled_games": 512,
+      "termination_reasons": {
+        "CHECKMATE": 393,
+        "INSUFFICIENT_MATERIAL": 6,
+        "STALEMATE": 18,
+        "THREEFOLD_REPETITION": 95
+      },
+      "truncated": 0,
+      "wins": 202
+    },
+    {
+      "by_candidate_color": {
+        "black": {
+          "games": 256,
+          "score": 0.478515625
+        },
+        "white": {
+          "games": 256,
+          "score": 0.5546875
+        }
+      },
+      "candidate": "latest600k",
+      "ci95_opening_bootstrap": [
+        0.474609375,
+        0.55859375
+      ],
+      "completed_game_score": 0.5166015625,
+      "completed_games": 512,
+      "draws": 81,
+      "experiment": "headtohead",
+      "fully_completed_pairs": 256,
+      "losses": 207,
+      "mean_wall_seconds": 0.3753998046875,
+      "median_additional_plies": 83.0,
+      "opponent": "pool600k",
+      "paired_opening_score": 0.5166015625,
+      "recorded_games": 512,
+      "scheduled_games": 512,
+      "termination_reasons": {
+        "CHECKMATE": 431,
+        "INSUFFICIENT_MATERIAL": 9,
+        "STALEMATE": 18,
+        "THREEFOLD_REPETITION": 54
+      },
+      "truncated": 0,
+      "wins": 224
+    },
+    {
+      "by_candidate_color": {
+        "black": {
+          "games": 256,
+          "score": 0.537109375
+        },
+        "white": {
+          "games": 256,
+          "score": 0.572265625
+        }
+      },
+      "candidate": "latest600k",
+      "ci95_opening_bootstrap": [
+        0.5166015625,
+        0.591796875
+      ],
+      "completed_game_score": 0.5546875,
+      "completed_games": 512,
+      "draws": 124,
+      "experiment": "headtohead",
+      "fully_completed_pairs": 256,
+      "losses": 166,
+      "mean_wall_seconds": 0.323980859375,
+      "median_additional_plies": 70.0,
+      "opponent": "early17k",
+      "paired_opening_score": 0.5546875,
+      "recorded_games": 512,
+      "scheduled_games": 512,
+      "termination_reasons": {
+        "CHECKMATE": 388,
+        "FIFTY_MOVES": 1,
+        "INSUFFICIENT_MATERIAL": 8,
+        "STALEMATE": 20,
+        "THREEFOLD_REPETITION": 95
+      },
+      "truncated": 0,
+      "wins": 222
+    },
+    {
+      "by_candidate_color": {
+        "black": {
+          "games": 256,
+          "score": 0.572265625
+        },
+        "white": {
+          "games": 256,
+          "score": 0.5625
+        }
+      },
+      "candidate": "latest600k",
+      "ci95_opening_bootstrap": [
+        0.5302734375,
+        0.603515625
+      ],
+      "completed_game_score": 0.5673828125,
+      "completed_games": 512,
+      "draws": 131,
+      "experiment": "headtohead",
+      "fully_completed_pairs": 256,
+      "losses": 156,
+      "mean_wall_seconds": 0.330321875,
+      "median_additional_plies": 74.5,
+      "opponent": "v0",
+      "paired_opening_score": 0.5673828125,
+      "recorded_games": 512,
+      "scheduled_games": 512,
+      "termination_reasons": {
+        "CHECKMATE": 381,
+        "INSUFFICIENT_MATERIAL": 14,
+        "STALEMATE": 20,
+        "THREEFOLD_REPETITION": 97
+      },
+      "truncated": 0,
+      "wins": 225
+    }
+  ],
+  "note": "Truncated games are not scored as draws; intervals resample two-color openings.",
+  "recorded": 2048,
+  "scheduled": 2048,
+  "stage": "headtohead"
+}

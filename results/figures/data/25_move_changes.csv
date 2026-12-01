@@ -1,0 +1,5 @@
+model,better,equal,worse,unchanged
+early17k,471,147,500,4882
+ppo100k,652,183,699,4466
+latest600k,835,226,827,4112
+pool600k,854,245,935,3966

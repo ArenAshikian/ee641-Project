@@ -1,0 +1,658 @@
+{
+  "note": "Secondary evaluation-only experiments, not part of PPO training.",
+  "stockfish_hash": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+  "stockfish_ladder": [
+    {
+      "by_candidate_color": {
+        "black": {
+          "games": 50,
+          "score": 0.62
+        },
+        "white": {
+          "games": 50,
+          "score": 0.58
+        }
+      },
+      "candidate": "v0",
+      "ci95_opening_bootstrap": [
+        0.515,
+        0.685
+      ],
+      "completed_game_score": 0.6,
+      "completed_games": 100,
+      "draws": 16,
+      "experiment": "stockfish_ladder",
+      "fully_completed_pairs": 50,
+      "losses": 32,
+      "mean_wall_seconds": 3.635552,
+      "median_additional_plies": 58.0,
+      "opponent": "stockfish_1400",
+      "paired_opening_score": 0.6,
+      "recorded_games": 100,
+      "scheduled_games": 100,
+      "termination_reasons": {
+        "CHECKMATE": 84,
+        "FIFTY_MOVES": 1,
+        "INSUFFICIENT_MATERIAL": 1,
+        "STALEMATE": 3,
+        "THREEFOLD_REPETITION": 11
+      },
+      "truncated": 0,
+      "wins": 52
+    },
+    {
+      "by_candidate_color": {
+        "black": {
+          "games": 50,
+          "score": 0.55
+        },
+        "white": {
+          "games": 50,
+          "score": 0.7
+        }
+      },
+      "candidate": "ppo100k",
+      "ci95_opening_bootstrap": [
+        0.54,
+        0.71
+      ],
+      "completed_game_score": 0.625,
+      "completed_games": 100,
+      "draws": 17,
+      "experiment": "stockfish_ladder",
+      "fully_completed_pairs": 50,
+      "losses": 29,
+      "mean_wall_seconds": 3.904334,
+      "median_additional_plies": 67.0,
+      "opponent": "stockfish_1400",
+      "paired_opening_score": 0.625,
+      "recorded_games": 100,
+      "scheduled_games": 100,
+      "termination_reasons": {
+        "CHECKMATE": 83,
+        "INSUFFICIENT_MATERIAL": 3,
+        "STALEMATE": 2,
+        "THREEFOLD_REPETITION": 12
+      },
+      "truncated": 0,
+      "wins": 54
+    },
+    {
+      "by_candidate_color": {
+        "black": {
+          "games": 50,
+          "score": 0.62
+        },
+        "white": {
+          "games": 50,
+          "score": 0.61
+        }
+      },
+      "candidate": "latest600k",
+      "ci95_opening_bootstrap": [
+        0.51,
+        0.715
+      ],
+      "completed_game_score": 0.615,
+      "completed_games": 100,
+      "draws": 9,
+      "experiment": "stockfish_ladder",
+      "fully_completed_pairs": 50,
+      "losses": 34,
+      "mean_wall_seconds": 3.729151,
+      "median_additional_plies": 62.0,
+      "opponent": "stockfish_1400",
+      "paired_opening_score": 0.615,
+      "recorded_games": 100,
+      "scheduled_games": 100,
+      "termination_reasons": {
+        "CHECKMATE": 91,
+        "STALEMATE": 1,
+        "THREEFOLD_REPETITION": 8
+      },
+      "truncated": 0,
+      "wins": 57
+    },
+    {
+      "by_candidate_color": {
+        "black": {
+          "games": 50,
+          "score": 0.23
+        },
+        "white": {
+          "games": 50,
+          "score": 0.26
+        }
+      },
+      "candidate": "v0",
+      "ci95_opening_bootstrap": [
+        0.175,
+        0.32
+      ],
+      "completed_game_score": 0.245,
+      "completed_games": 100,
+      "draws": 23,
+      "experiment": "stockfish_ladder",
+      "fully_completed_pairs": 50,
+      "losses": 64,
+      "mean_wall_seconds": 3.90505,
+      "median_additional_plies": 63.0,
+      "opponent": "stockfish_1600",
+      "paired_opening_score": 0.245,
+      "recorded_games": 100,
+      "scheduled_games": 100,
+      "termination_reasons": {
+        "CHECKMATE": 77,
+        "INSUFFICIENT_MATERIAL": 1,
+        "STALEMATE": 1,
+        "THREEFOLD_REPETITION": 21
+      },
+      "truncated": 0,
+      "wins": 13
+    },
+    {
+      "by_candidate_color": {
+        "black": {
+          "games": 50,
+          "score": 0.35
+        },
+        "white": {
+          "games": 50,
+          "score": 0.38
+        }
+      },
+      "candidate": "ppo100k",
+      "ci95_opening_bootstrap": [
+        0.275,
+        0.46
+      ],
+      "completed_game_score": 0.365,
+      "completed_games": 100,
+      "draws": 19,
+      "experiment": "stockfish_ladder",
+      "fully_completed_pairs": 50,
+      "losses": 54,
+      "mean_wall_seconds": 4.197794,
+      "median_additional_plies": 77.0,
+      "opponent": "stockfish_1600",
+      "paired_opening_score": 0.365,
+      "recorded_games": 100,
+      "scheduled_games": 100,
+      "termination_reasons": {
+        "CHECKMATE": 81,
+        "INSUFFICIENT_MATERIAL": 1,
+        "STALEMATE": 3,
+        "THREEFOLD_REPETITION": 15
+      },
+      "truncated": 0,
+      "wins": 27
+    },
+    {
+      "by_candidate_color": {
+        "black": {
+          "games": 50,
+          "score": 0.32
+        },
+        "white": {
+          "games": 50,
+          "score": 0.47
+        }
+      },
+      "candidate": "latest600k",
+      "ci95_opening_bootstrap": [
+        0.31,
+        0.48
+      ],
+      "completed_game_score": 0.395,
+      "completed_games": 100,
+      "draws": 21,
+      "experiment": "stockfish_ladder",
+      "fully_completed_pairs": 50,
+      "losses": 50,
+      "mean_wall_seconds": 4.285918,
+      "median_additional_plies": 78.0,
+      "opponent": "stockfish_1600",
+      "paired_opening_score": 0.395,
+      "recorded_games": 100,
+      "scheduled_games": 100,
+      "termination_reasons": {
+        "CHECKMATE": 79,
+        "INSUFFICIENT_MATERIAL": 1,
+        "STALEMATE": 2,
+        "THREEFOLD_REPETITION": 18
+      },
+      "truncated": 0,
+      "wins": 29
+    },
+    {
+      "by_candidate_color": {
+        "black": {
+          "games": 50,
+          "score": 0.13
+        },
+        "white": {
+          "games": 50,
+          "score": 0.16
+        }
+      },
+      "candidate": "v0",
+      "ci95_opening_bootstrap": [
+        0.095,
+        0.205
+      ],
+      "completed_game_score": 0.145,
+      "completed_games": 100,
+      "draws": 17,
+      "experiment": "stockfish_ladder",
+      "fully_completed_pairs": 50,
+      "losses": 77,
+      "mean_wall_seconds": 3.716032,
+      "median_additional_plies": 65.0,
+      "opponent": "stockfish_1800",
+      "paired_opening_score": 0.145,
+      "recorded_games": 100,
+      "scheduled_games": 100,
+      "termination_reasons": {
+        "CHECKMATE": 83,
+        "INSUFFICIENT_MATERIAL": 1,
+        "STALEMATE": 1,
+        "THREEFOLD_REPETITION": 15
+      },
+      "truncated": 0,
+      "wins": 6
+    },
+    {
+      "by_candidate_color": {
+        "black": {
+          "games": 50,
+          "score": 0.24
+        },
+        "white": {
+          "games": 50,
+          "score": 0.26
+        }
+      },
+      "candidate": "ppo100k",
+      "ci95_opening_bootstrap": [
+        0.175,
+        0.335
+      ],
+      "completed_game_score": 0.25,
+      "completed_games": 100,
+      "draws": 26,
+      "experiment": "stockfish_ladder",
+      "fully_completed_pairs": 50,
+      "losses": 62,
+      "mean_wall_seconds": 4.288908,
+      "median_additional_plies": 72.5,
+      "opponent": "stockfish_1800",
+      "paired_opening_score": 0.25,
+      "recorded_games": 100,
+      "scheduled_games": 100,
+      "termination_reasons": {
+        "CHECKMATE": 74,
+        "STALEMATE": 1,
+        "THREEFOLD_REPETITION": 25
+      },
+      "truncated": 0,
+      "wins": 12
+    },
+    {
+      "by_candidate_color": {
+        "black": {
+          "games": 50,
+          "score": 0.13
+        },
+        "white": {
+          "games": 50,
+          "score": 0.19
+        }
+      },
+      "candidate": "latest600k",
+      "ci95_opening_bootstrap": [
+        0.1,
+        0.225
+      ],
+      "completed_game_score": 0.16,
+      "completed_games": 100,
+      "draws": 16,
+      "experiment": "stockfish_ladder",
+      "fully_completed_pairs": 50,
+      "losses": 76,
+      "mean_wall_seconds": 4.446498,
+      "median_additional_plies": 81.5,
+      "opponent": "stockfish_1800",
+      "paired_opening_score": 0.16,
+      "recorded_games": 100,
+      "scheduled_games": 100,
+      "termination_reasons": {
+        "CHECKMATE": 84,
+        "STALEMATE": 2,
+        "THREEFOLD_REPETITION": 14
+      },
+      "truncated": 0,
+      "wins": 8
+    },
+    {
+      "by_candidate_color": {
+        "black": {
+          "games": 50,
+          "score": 0.1
+        },
+        "white": {
+          "games": 50,
+          "score": 0.16
+        }
+      },
+      "candidate": "v0",
+      "ci95_opening_bootstrap": [
+        0.07,
+        0.195
+      ],
+      "completed_game_score": 0.13,
+      "completed_games": 100,
+      "draws": 12,
+      "experiment": "stockfish_ladder",
+      "fully_completed_pairs": 50,
+      "losses": 81,
+      "mean_wall_seconds": 3.769433,
+      "median_additional_plies": 68.0,
+      "opponent": "stockfish_2000",
+      "paired_opening_score": 0.13,
+      "recorded_games": 100,
+      "scheduled_games": 100,
+      "termination_reasons": {
+        "CHECKMATE": 88,
+        "INSUFFICIENT_MATERIAL": 1,
+        "STALEMATE": 2,
+        "THREEFOLD_REPETITION": 9
+      },
+      "truncated": 0,
+      "wins": 7
+    },
+    {
+      "by_candidate_color": {
+        "black": {
+          "games": 50,
+          "score": 0.13
+        },
+        "white": {
+          "games": 50,
+          "score": 0.14
+        }
+      },
+      "candidate": "ppo100k",
+      "ci95_opening_bootstrap": [
+        0.075,
+        0.2
+      ],
+      "completed_game_score": 0.135,
+      "completed_games": 100,
+      "draws": 15,
+      "experiment": "stockfish_ladder",
+      "fully_completed_pairs": 50,
+      "losses": 79,
+      "mean_wall_seconds": 4.068027,
+      "median_additional_plies": 69.5,
+      "opponent": "stockfish_2000",
+      "paired_opening_score": 0.135,
+      "recorded_games": 100,
+      "scheduled_games": 100,
+      "termination_reasons": {
+        "CHECKMATE": 85,
+        "INSUFFICIENT_MATERIAL": 1,
+        "THREEFOLD_REPETITION": 14
+      },
+      "truncated": 0,
+      "wins": 6
+    },
+    {
+      "by_candidate_color": {
+        "black": {
+          "games": 50,
+          "score": 0.13
+        },
+        "white": {
+          "games": 50,
+          "score": 0.12
+        }
+      },
+      "candidate": "latest600k",
+      "ci95_opening_bootstrap": [
+        0.075,
+        0.18
+      ],
+      "completed_game_score": 0.125,
+      "completed_games": 100,
+      "draws": 15,
+      "experiment": "stockfish_ladder",
+      "fully_completed_pairs": 50,
+      "losses": 80,
+      "mean_wall_seconds": 4.346941,
+      "median_additional_plies": 75.0,
+      "opponent": "stockfish_2000",
+      "paired_opening_score": 0.125,
+      "recorded_games": 100,
+      "scheduled_games": 100,
+      "termination_reasons": {
+        "CHECKMATE": 85,
+        "STALEMATE": 1,
+        "THREEFOLD_REPETITION": 14
+      },
+      "truncated": 0,
+      "wins": 5
+    },
+    {
+      "by_candidate_color": {
+        "black": {
+          "games": 50,
+          "score": 0.09
+        },
+        "white": {
+          "games": 50,
+          "score": 0.09
+        }
+      },
+      "candidate": "v0",
+      "ci95_opening_bootstrap": [
+        0.045,
+        0.14
+      ],
+      "completed_game_score": 0.09,
+      "completed_games": 100,
+      "draws": 10,
+      "experiment": "stockfish_ladder",
+      "fully_completed_pairs": 50,
+      "losses": 86,
+      "mean_wall_seconds": 3.555882,
+      "median_additional_plies": 58.5,
+      "opponent": "stockfish_2200",
+      "paired_opening_score": 0.09,
+      "recorded_games": 100,
+      "scheduled_games": 100,
+      "termination_reasons": {
+        "CHECKMATE": 90,
+        "THREEFOLD_REPETITION": 10
+      },
+      "truncated": 0,
+      "wins": 4
+    },
+    {
+      "by_candidate_color": {
+        "black": {
+          "games": 50,
+          "score": 0.11
+        },
+        "white": {
+          "games": 50,
+          "score": 0.16
+        }
+      },
+      "candidate": "ppo100k",
+      "ci95_opening_bootstrap": [
+        0.085,
+        0.19
+      ],
+      "completed_game_score": 0.135,
+      "completed_games": 100,
+      "draws": 21,
+      "experiment": "stockfish_ladder",
+      "fully_completed_pairs": 50,
+      "losses": 76,
+      "mean_wall_seconds": 4.208604,
+      "median_additional_plies": 77.0,
+      "opponent": "stockfish_2200",
+      "paired_opening_score": 0.135,
+      "recorded_games": 100,
+      "scheduled_games": 100,
+      "termination_reasons": {
+        "CHECKMATE": 79,
+        "STALEMATE": 3,
+        "THREEFOLD_REPETITION": 18
+      },
+      "truncated": 0,
+      "wins": 3
+    },
+    {
+      "by_candidate_color": {
+        "black": {
+          "games": 50,
+          "score": 0.02
+        },
+        "white": {
+          "games": 50,
+          "score": 0.07
+        }
+      },
+      "candidate": "latest600k",
+      "ci95_opening_bootstrap": [
+        0.02,
+        0.075
+      ],
+      "completed_game_score": 0.045,
+      "completed_games": 100,
+      "draws": 7,
+      "experiment": "stockfish_ladder",
+      "fully_completed_pairs": 50,
+      "losses": 92,
+      "mean_wall_seconds": 4.054268,
+      "median_additional_plies": 76.0,
+      "opponent": "stockfish_2200",
+      "paired_opening_score": 0.045,
+      "recorded_games": 100,
+      "scheduled_games": 100,
+      "termination_reasons": {
+        "CHECKMATE": 93,
+        "THREEFOLD_REPETITION": 7
+      },
+      "truncated": 0,
+      "wins": 1
+    }
+  ],
+  "stockfish_move_time_seconds": 0.1,
+  "stockfish_uci_elos": [
+    1400,
+    1600,
+    1800,
+    2000,
+    2200
+  ],
+  "value_depth1": [
+    {
+      "by_candidate_color": {
+        "black": {
+          "games": 128,
+          "score": 0.26171875
+        },
+        "white": {
+          "games": 128,
+          "score": 0.25390625
+        }
+      },
+      "candidate": "v0_value1",
+      "ci95_opening_bootstrap": [
+        0.216796875,
+        0.298828125
+      ],
+      "completed_game_score": 0.2578125,
+      "completed_games": 256,
+      "draws": 64,
+      "experiment": "value_lookahead",
+      "forward_passes_per_decision": 24.325007937347866,
+      "fully_completed_pairs": 128,
+      "losses": 158,
+      "mean_wall_seconds": 3.0173375,
+      "median_additional_plies": 69.5,
+      "opponent": "maia1900",
+      "paired_opening_score": 0.2578125,
+      "recorded_games": 256,
+      "scheduled_games": 256,
+      "search_minus_no_search": {
+        "ci95_exploratory": [
+          -0.2265625,
+          -0.1015625
+        ],
+        "complete_source_openings": 128,
+        "difference": -0.1640625,
+        "note": "Same frozen weights, same starting openings; different inference budget."
+      },
+      "termination_reasons": {
+        "CHECKMATE": 192,
+        "FIFTY_MOVES": 2,
+        "INSUFFICIENT_MATERIAL": 3,
+        "STALEMATE": 18,
+        "THREEFOLD_REPETITION": 41
+      },
+      "truncated": 0,
+      "wins": 34
+    },
+    {
+      "by_candidate_color": {
+        "black": {
+          "games": 128,
+          "score": 0.359375
+        },
+        "white": {
+          "games": 128,
+          "score": 0.328125
+        }
+      },
+      "candidate": "latest600k_value1",
+      "ci95_opening_bootstrap": [
+        0.29296875,
+        0.396484375
+      ],
+      "completed_game_score": 0.34375,
+      "completed_games": 256,
+      "draws": 62,
+      "experiment": "value_lookahead",
+      "forward_passes_per_decision": 24.44710114261532,
+      "fully_completed_pairs": 128,
+      "losses": 137,
+      "mean_wall_seconds": 3.063619140625,
+      "median_additional_plies": 69.5,
+      "opponent": "maia1900",
+      "paired_opening_score": 0.34375,
+      "recorded_games": 256,
+      "scheduled_games": 256,
+      "search_minus_no_search": {
+        "ci95_exploratory": [
+          -0.25,
+          -0.115234375
+        ],
+        "complete_source_openings": 128,
+        "difference": -0.18359375,
+        "note": "Same frozen weights, same starting openings; different inference budget."
+      },
+      "termination_reasons": {
+        "CHECKMATE": 194,
+        "FIFTY_MOVES": 1,
+        "INSUFFICIENT_MATERIAL": 8,
+        "STALEMATE": 11,
+        "THREEFOLD_REPETITION": 42
+      },
+      "truncated": 0,
+      "wins": 57
+    }
+  ]
+}

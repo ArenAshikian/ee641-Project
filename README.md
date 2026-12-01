@@ -1,416 +1,283 @@
-# EE 641: Search-Free Chess Reinforcement Learning
+# Search-Free Chess Through Self-Play Reinforcement Learning
 
-A chess-playing neural network trained first on human games and then improved through self-play reinforcement learning. This is a course research project for **USC EE 641, A Computational Introduction to Deep Learning (Fall 2026)**.
+**USC EE 641 — A Computational Introduction to Deep Learning, Fall 2026**  
+Aren Ashikian and Henry Spycher
 
-The main experiment compares two ways to train a chess agent with Proximal Policy Optimization (PPO):
+A neural chess agent initialized by supervised human-move prediction and improved with Proximal Policy Optimization (PPO). The deployed agent chooses each move with **one neural forward pass and a legal-action mask**. Neither Stockfish, minimax, MCTS, nor an opening book is used to select training or deployment moves. External opponents and search are used only in evaluation experiments.
 
-1. **Current-only self-play:** play against a frozen snapshot of the latest model.
-2. **Historical-opponent self-play:** play against the current snapshot, recent archived models, and older archived models.
+**Quick navigation:** [Setup](#3-setup-and-quick-start) · [Data and checkpoints](#4-data-and-original-artifacts) · [Train](#6-train-from-scratch-independent-reproduction) · [Inference](#7-inference-no-engine-needed) · [Puzzles](#8-tactical-puzzle-evaluation-and-board-visualization) · [Stockfish](#9-stockfish-position-evaluation) · [Tournament](#10-competitive-tournament-and-search-baselines) · [Figures](#11-recreate-figures-and-inspect-results-without-checkpoints)
 
-**Core constraint:** Our agent chooses moves using a single neural-network forward pass followed by a legal-move mask. It does **not** use minimax, alpha-beta pruning, Monte Carlo tree search, Stockfish, an opening book, or engine evaluations to select moves during training or deployment. `python-chess` handles the chess rules. External chess engines/models are used only as evaluation opponents or baselines.
+## 1. Results at a glance
 
-> **Project status (November 2026):** Supervised pretraining, initial PPO, current-only PPO continuation, historical-opponent PPO, Maia evaluation, and a Lichess bot interface are implemented. The longer historical run is an ongoing experiment. Not every training artifact is included in Git because datasets and checkpoints are large.
+The completed offline evaluation contains 13,020 games (no truncations), 60,000 Stockfish model-position assessments, and 45,900 development-puzzle assessments. Both training branches reached 600,128 cumulative PPO games; this includes their shared 11,840-game history.
 
-## Contents
+| Checkpoint | Maia 1100 | Maia 1500 | Maia 1900 | Stockfish confirmation loss (cp) | Dev puzzle first-move accuracy |
+|---|---:|---:|---:|---:|---:|
+| Supervised V0 | 69.53% | 55.37% | 40.28% | 76.27 | 48.67% |
+| Early PPO 17K | 66.80% | 57.23% | 46.92% | 74.42 | 57.00% |
+| PPO 100K | 76.95% | 61.62% | 49.12% | 72.31 | 52.67% |
+| Latest 600K | 76.56% | 60.45% | 51.51% | 72.04 | 48.33% |
+| Historical pool 600K | 73.63% | 59.67% | 49.46% | 74.58 | 50.67% |
 
-- [Research question](#research-question)
-- [How the model works](#how-the-model-works)
-- [Repository structure](#repository-structure)
-- [Requirements](#requirements)
-- [Quick start: code and tests](#quick-start-code-and-tests)
-- [Datasets and pretrained checkpoints](#datasets-and-pretrained-checkpoints)
-- [Training experiments](#training-experiments)
-- [Evaluation and saved results](#evaluation-and-saved-results)
-- [Playing on Lichess](#playing-on-lichess)
-- [Reproducibility and known limitations](#reproducibility-and-known-limitations)
-- [Common problems](#common-problems)
+Scores include draws as half points. Maia labels are **not** human Elo estimates. Stockfish loss is capped at 1,000 centipawns; lower is better. The final 600K policy improved 11.23 percentage points over V0 against Maia 1900. The prespecified 600K-minus-100K comparison was inconclusive (+2.39 pp; 95% paired CI [−1.17, +6.01]). The independent Stockfish confirmation narrowly met its prespecified criterion (−4.23 cp; 95% CI [−8.36, −0.06]); alternative bootstrap summaries are marginal, so the estimated improvement is small. Historical opponent sampling showed no reliable advantage. Depth-1 value lookahead reduced the 600K model's matched Maia score by 18.36 pp; this is evidence about this specific search procedure, not about all search algorithms.
 
-## Research question
+![Final Maia competitive scores](results/figures/png/01_maia_profile.png)
 
-Can a chess policy improve through **self-play PPO without search at move time**, and does training against a pool of historical checkpoints improve its general playing strength compared with training against only the latest model?
+The early tactical peak is exploratory: 153 checkpoints were screened on the same 300 puzzles. Full-line accuracy in this benchmark is teacher-forced: all required solver moves must match the reference line when each is evaluated at its correct reference position. It is not an unrestricted puzzle-solving search. The 300 confirmation puzzles are frozen but were not evaluated in the supplied results.
 
-We investigate this using:
-
-- An initial supervised model trained to predict moves from filtered human Lichess games.
-- Sparse terminal rewards in PPO: **+1** for a win, **0** for a draw, **-1** for a loss.
-- Frozen self-play opponents, so the opponent network does not change during a collected rollout.
-- Matched training-game budgets and paired-color evaluations.
-- Fixed external opponents, including Maia, to measure strength separately from the changing training opponents.
-
-Training win rate against the historical pool is **not** a direct Elo rating. The pool changes as training advances. External evaluations are necessary to tell whether the model is actually improving.
-
-## How the model works
-
-### Inputs and outputs
-
-| Component | Implementation |
-| --- | --- |
-| Board representation | **61 × 8 × 8** planes, including position history, repetition information, castling rights, and half-move clock |
-| Network | Convolutional residual network with **10 residual blocks**, **128 channels** for the main model |
-| Policy output | **4,672 actions** (64 source squares × 73 move types) |
-| Value output | One scalar in **[-1, 1]** |
-| Legal moves | Enumerated and masked using `python-chess` |
-| Deployment/evaluation move choice | Highest-scoring legal move from one forward pass |
-| Training | PyTorch PPO, using sampled legal moves and a value estimate |
-
-The model cannot choose illegal moves because actions outside the legal-move mask are excluded. Chess rules, checkmate, stalemate, repetition, and other terminal conditions are handled by the environment.
-
-### Learning stages
-
-**Phase 1: supervised V0.** The main supervised run uses up to 20 million board/move examples from September 2026 Lichess rated blitz/rapid games, filtered to human opponents rated 1800–2200. Training uses human moves, not Stockfish labels or PGN engine evaluations. The saved network is `checkpoints/v0_supervised.pt`.
-
-**Phase 2: initial PPO.** V0 is fine-tuned using full-game self-play and frozen historical opponents. The original V100 checkpoint represents **11,840 cumulative PPO games** and is the common starting point for our main comparison.
-
-**Phase 3: scaling comparison.** One experiment continues with the latest frozen model as its opponent. Another continues from the *same original V100* with a mixture of current, recent, and older opponent checkpoints. These branches are independent and save into different directories.
-
-## Repository structure
+## 2. Repository map
 
 ```text
-.
-├── chess_rl/                  # Game encoding, models, training, evaluations, Lichess bot
-│   ├── encoding.py            # 61-plane input, legal 4,672-action representation
-│   ├── environment.py         # Chess environment and game termination
-│   ├── network.py             # Residual policy/value network
-│   ├── train_v0.py            # Full supervised V0 training
-│   ├── ppo_train.py           # Initial PPO
-│   ├── ppo_long.py            # Original V10–V100 training
-│   ├── ppo_scale.py           # Original pool versus latest-only experiment
-│   ├── ppo_batch_continue.py  # Batched latest-only continuation
-│   ├── ppo_historical_continue.py # Historical pool continuation from V100
-│   ├── maia_benchmark.py      # Maia/Lc0 evaluation
-│   ├── maia_confirm.py        # Separate held-out October evaluation
-│   └── lichess_live.py        # Live Lichess BOT API interface
-├── tests/                     # Unit and integration tests
-├── outputs/                   # Tracked CSV/JSON summaries, other generated results
-├── data/                      # Local datasets and opening manifests (not in Git)
-├── checkpoints/               # Model/optimizer states (not in Git)
-├── benchmarks/                # Local Maia weights and Lc0 executable (not in Git)
-├── requirements.txt
-├── run.cmd                    # Windows command launcher
-└── README.md
+chess_rl/
+  network.py, encoding.py, environment.py, checkpoints.py   # core model and rules
+  inference.py, lichess_bot.py                             # one-pass inference and deployment
+  __main__.py                                               # unified CLI
+  data/         lichess.py, shards.py, openings.py          # PGN parsing, sampling, data formats
+  training/     supervised.py, ppo.py, objective.py         # V0, PPO, GAE and losses
+                warmup.py, scale.py, latest.py, historical.py  # published stage schedules
+                rollouts.py, benchmark.py                   # batched games and throughput
+  evaluation/   maia.py, maia_confirmation.py                 # fixed neural opponents
+                positions.py, stockfish.py, stockfish_confirmation.py # move-quality protocols
+                puzzles.py, puzzle_sweep.py                  # tactical tests
+                tournament.py, search.py, statistics.py      # final comparisons and intervals
+                plots.py, tournament_plots.py                # benchmark reports
+configs/        executable JSON presets for the published training budgets
+scripts/        figure reproduction, training plots and puzzle gallery
+tests/          unit and integration-style tests
+results/        read-only published results and figures
+data/processed/ frozen evaluation-only manifests
 ```
 
-Additional modules support training diagnostics, milestone evaluation, model tournaments, datasets, and other experiments. `run.cmd` is the command entry point for Windows.
+`run.cmd` and `python -m chess_rl` are the supported entry points. Training data, weights, binaries and writable experiment artifacts stay in ignored local folders (`data/lichess/`, `checkpoints/`, `outputs/`, `raw/`, `engines/`, `benchmarks/`).
 
-## Requirements
+The refactor consolidates identical-purpose utilities while keeping the distinct warm-up, serial scale and batched continuation stages. Merging those schedules into an unverified generic trainer could change RNG consumption, opponent selection, optimizer state, and milestone identities. The two earlier and final statistical protocols intentionally retain different bootstrap functions in one module; their original precision and sample conventions are preserved.
 
-- **Windows 10/11** for the supplied `run.cmd` launcher. The Python modules may be usable on other systems, but a macOS/Linux setup script is not supplied yet.
-- **Python 3.11 (64-bit) recommended**, plus Git and an internet connection for initial installation.
-- Dependencies in `requirements.txt`, including PyTorch, NumPy, `python-chess`, and `zstandard`.
-- A **CUDA-capable NVIDIA GPU** strongly recommended for training. The full V0 training script explicitly requires CUDA. Long PPO experiments were developed and run on an **RTX 3090 (24 GB VRAM)**; performance and memory use may differ on another GPU.
-- Enough free storage for datasets and archived checkpoints. The local Lichess archive is approximately **28 GB** in our current setup and is intentionally excluded from Git.
+The separate **Original Source Archive** contains the pre-refactor source and every original test, including retired supervised pilot trainers, standalone GPU match scripts, temperature/policy diagnostics, milestone and championship evaluations. Preserve it in a separate Git tag or research-history branch before replacing `main`; do not put that ZIP, trained models or training data in the submission. The original local repository remains the reference for exact resumption of old experiments. The code in this organized package is a new layout, not the exact source hash of the original locked tournament. Published results remain unchanged in `results/`.
 
-A CPU can run some basic tests and inference, but it is not a practical substitute for the GPU when reproducing large training runs. The first-run dependency installer does not guarantee that the best CUDA-enabled PyTorch build is selected for every machine; check PyTorch's official installation instructions if CUDA is unavailable.
+## 3. Setup and quick start
 
-## Quick start: code and tests
+The recorded final run used Windows, Python 3.11.9, PyTorch 2.11.0+cu130, chess 1.11.2, and an NVIDIA RTX 3090 (24 GB VRAM). Python 3.11 is recommended. Full V0 requires CUDA; other experiments have CPU paths but are computationally expensive. Install Git and Python. See [PyTorch installation](https://pytorch.org/get-started/locally/) to choose a CUDA-compatible build for your hardware before installing the other requirements. Do not assume a default pip installation provides CUDA.
 
-From **Windows Command Prompt**:
+Windows CMD, from the repository root:
 
-```cmd
-git clone https://github.com/ArenAshikian/ee641-Project.git
-cd ee641-Project
+```bat
+py -3.11 -m venv .venv
+.venv\Scripts\python.exe -m pip install --upgrade pip
+REM Install the appropriate CUDA-enabled torch build first for GPU training.
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 run.cmd tests
+run.cmd model
+run.cmd --help
 ```
 
-`run.cmd` automatically creates `.venv` if needed and installs `requirements.txt` on its first setup. The initial installation requires internet access.
+`tests` uses pytest so both unittest classes and pytest-style functions are discovered. `model` performs a small model shape/legality check without pretrained weights. `run.cmd COMMAND ...` invokes `python -m chess_rl COMMAND ...` with the local virtual environment. On Linux/macOS, create/activate a Python 3.11 virtual environment, install the requirements and use `python -m chess_rl COMMAND ...`; training requires CUDA and the supplied Lc0/Stockfish setup is Windows-oriented. Full cross-platform integration has not been validated.
 
-You can also run the starter model check:
+Use `run.cmd train STAGE --help` or `run.cmd evaluate BENCHMARK --help` to inspect arguments. The corresponding Python modules are listed in the repository map. Commands do not install/download weights unless explicitly indicated. The original scripts may still print older launcher names; the commands in this README supersede them.
 
-```cmd
-run.cmd
-```
+## 4. Data and original artifacts
 
-With no argument, the launcher runs the tests and a small untrained model shape/legality check. This does **not** start the large training job.
-
-Check CUDA using the Python inside the project environment:
-
-```cmd
-.venv\Scripts\python.exe -c "import torch; print(torch.__version__); print('CUDA:', torch.cuda.is_available()); print('GPU:', torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'none')"
-```
-
-**Clean-clone boundary:** Basic source-code checks should not require the 28 GB PGN archive, but training, checkpoint-based smoke tests, and external benchmarks require extra files described below. We have **not yet independently validated a clean clone on a second PC**.
-
-## Datasets and pretrained checkpoints
-
-### September Lichess data
-
-The default PGN path expected by the scripts is:
+The public Lichess [database](https://database.lichess.org/) supplies the data. Download September 2026 standard rated games for supervised training and PPO starting positions. The trainers expect compressed PGN directly (no extraction):
 
 ```text
 data/lichess/lichess_db_standard_rated_2026-09.pgn.zst
 ```
 
-Obtain the September 2026 standard rated-game archive from the [Lichess public database](https://database.lichess.org/), and place the `.pgn.zst` file at that path. Do not extract it unless a script asks for extraction; the training code reads the compressed archive directly.
+October 2026 evaluations can stream the official archive or use a local `data/lichess/lichess_db_standard_rated_2026-10.pgn.zst`. Downloaded puzzle data uses `data/lichess/lichess_db_puzzle.csv.zst`. These archives, compact `.npz` shards, and PPO training-start data are NOT committed. The 20M supervised run processed 18,000,205 training positions and 1,999,795 validation positions; metadata is in `results/training/v0_20000000_data_stats.json`. Filters and game-level partitioning are implemented in `chess_rl/data/lichess.py`; the main selection is rated blitz/rapid standard games with both human players rated 1800–2200, valid results and eligible termination. Whole games are partitioned by SHA-256 of their game identity (approximately 10% validation). `chess_rl/training/supervised.py` streams the PGN into compact shards and uses human move labels plus the game outcome, not PGN engine annotations.
 
-To generate the supervised V0 from scratch (a substantial GPU and disk task):
+For exact original evaluations/resumption, request the original checkpoints and the **unaltered** `data/processed/ppo_scale_human_openings.json` separately. This latter file contains 8,192 training starts plus 256 validation starts and is deliberately excluded from Git. The local research-assets archive (not part of GitHub submission) contains this file and original records in `raw/`; extract it locally and do not commit it. The seven included evaluation manifests contain only frozen evaluation positions, not training samples. They preserve exact bytes for experimental hash checks. If course staff require all dataset artifacts out of Git, distribute these evaluation manifests separately at the same paths instead.
 
-```cmd
-run.cmd train-v0
+| Original checkpoint | Expected path |
+|---|---|
+| V0 | `checkpoints/v0_supervised.pt` |
+| V10–V100, every 10 iterations | `checkpoints/ppo_v0010.pt` … `checkpoints/ppo_v0100.pt` |
+| Early 17K | `checkpoints/ppo_scale_latest/s0010.pt` |
+| S49 (36,928 games) | `checkpoints/ppo_scale_latest/s0049.pt` |
+| PPO 100K | `checkpoints/ppo_batch_continue/s0124.pt` |
+| Latest 600K | `checkpoints/ppo_batch_continue/s1100.pt` |
+| Historical 600K | `checkpoints/ppo_historical_v100/s1149.pt` |
+
+Original checkpoint SHA-256 values are recorded in `results/tournaments/manifest.json` and source code. Full puzzle sweep requires all 153 original archived checkpoints (not just these five); continuing historical training needs the entire relevant archive and matching optimizer state, not only `latest.pt`. Do not move or rename checkpoint files when resuming. For exact historical resumption, use the original source and environment, not this refactor. Downloaded engine weights and executable paths are described below. There is no public checkpoint download link in this repository.
+
+## 5. Model and training methodology
+
+The representation is 61 × 8 × 8, with board history and rule metadata. The 10-block, 128-channel residual CNN has 3,167,578 trainable parameters; its policy produces 4,672 logits (64 source squares × 73 move types) and its value head produces a scalar in [−1, 1]. `python-chess` supplies legal moves and terminal rules. The inference path evaluates a position once and takes the legal argmax. PPO samples from the masked categorical policy. GAE is computed over consecutive decisions of the learner (opponent moves intervene); only its decisions contribute gradients. Terminal rewards are +1/0/−1; truncated games bootstrap rather than being automatically called draws.
+
+| Setting | Supervised V0 | PPO main branches |
+|---|---|---|
+| Architecture | 10 residual blocks, 128 channels | same |
+| Data | 20M human positions, 12 sampled per game (maximum) | frozen human opening starts, self-play |
+| Epochs / batch | 3 / 128 | 2 optimization epochs / 64 minibatch |
+| Optimizer | AdamW, cosine schedule | AdamW |
+| Learning rate | 3e-4, minimum 3e-5 | 1e-5 |
+| Loss | policy cross-entropy + 0.25 × value MSE | clipped policy and value loss, entropy regularizer |
+| PPO constants | — | gamma=1, lambda=0.95, clip=0.1, value weight=0.5, entropy weight=0.01, grad norm=0.5 |
+| Seeds | 7 | initial/long: 7; scale: 641528; continuation: 6412028 |
+| Rollouts | — | 512 games/step, 240-ply cap, batched 32 games in final continuations |
+
+The historical branch samples 25% current frozen learner, 50% recent archived models, and 25% older archives. Its seed schedule matches 641528 for the first 49 steps and 6412028 thereafter. `chess_rl/training/scale.py` used serial rollout collection through S49; `chess_rl/training/latest.py` then continued latest-only in batches. The historical branch was batched from V100. This implementation difference and one trajectory per branch limit causal claims about opponent diversity.
+
+## 6. Train from scratch (independent reproduction)
+
+Use a separate fresh checkout, not the original local experiment directory. Acquire the September training archive and create `data/processed/` if absent. Do not copy historical result logs into `outputs/`. Commands are sequential; they are substantial GPU jobs, not a short demo.
+
+```bat
+run.cmd train supervised
+run.cmd train initial --iterations 10 --games 32 --seed 7
+run.cmd train warmup --target 100 --games 128 --seed 7
+run.cmd train scale --mode prepare
+run.cmd train scale --mode latest --iterations 49 --skip-auto-eval
+run.cmd train latest train --independent-run --steps 1100
+run.cmd train historical train --steps 1149
 ```
 
-The V0 trainer streams up to 20 million examples, produces compact processed shards under `data/processed/`, and saves `checkpoints/v0_supervised.pt`. It is **not necessary** to repeat this run if your goal is to evaluate or continue a supplied checkpoint.
+V10 corresponds to 320 games, V100 to 11,840, S49 to 36,928. Latest continuation step 124 reaches 100,416 and step 1100 reaches 600,128. Historical step 173 reaches 100,416 and step 1149 reaches 600,128. Run `run.cmd train latest --help` or `run.cmd train historical --help` for other archived milestones. Use the same configuration to resume. To run the original schedule with the original artifacts in a separate workspace, use `run.cmd train latest train --steps 1100` with the exact original S49 and frozen starts, instead of the independent-run entry point. Default S49 validation pins a specific SHA; `train latest train --independent-run` intentionally derives a new hash from a freshly trained parent and retains configuration consistency checks on resume. Newly trained checkpoints will not be bit-identical. The independent entry points are provided for portability and have not been full-run validated.
 
-### Saved human opening positions
+For convenient exact presets, run `run.cmd preset configs/supervised.json`, `run.cmd preset configs/ppo_latest.json`, or `run.cmd preset configs/ppo_historical.json` at the corresponding stage. Use `--dry-run` to inspect the command before launching. Presets dispatch the existing arguments, not a new training algorithm. `run.cmd train supervised --positions 100000` is a smaller V0 experiment, not the original 100K pilot; use an isolated workspace because the permanent V0 checkpoint filename is shared. Earlier pilot/entropy-matching/championship/milestone programs are preserved in the Original Source Archive and original repo, not the main package.
 
-Later PPO experiments depend on the exact saved opening manifest:
+## 7. Inference (no engine needed)
 
-```text
-data/processed/ppo_scale_human_openings.json
+```bat
+run.cmd infer --checkpoint checkpoints/ppo_batch_continue/s1100.pt --moves e2e4 e7e5 g1f3
 ```
 
-It contains **8,192 training starts** and **256 held-out evaluation starts**, obtained from separate filtered human-game partitions. The saved move sequences preserve history for the input planes.
+The command prints the board and selected SAN/UCI move. `--fen "..."` accepts a starting FEN; `--moves` replays legal UCI history from that start. Full history is preferable to an isolated FEN when repetition/history planes matter. Puzzle FENs provide only partial history, another evaluation limitation. Use `--device cpu` if needed. The untrained shape demo (`run.cmd model`) requires no weights, but meaningful inference requires a checkpoint supplied separately.
 
-To prepare it from the original dataset when starting a **new** experiment:
+## 8. Tactical puzzle evaluation and board visualization
 
-```cmd
-run.cmd ppo-scale-prepare
+The frozen manifest has 300 development and 300 confirmation puzzles, rating-balanced across three bands; seed 6412026. Each entry includes a FEN, first opponent setup move, reference UCI solution, rating, themes, and source ID. The opponent setup move must be applied before the solver's turn. The gallery is independent of checkpoints:
+
+```bat
+run.cmd puzzle-view --partition dev --limit 20 --output outputs/puzzles.html
 ```
 
-**Do not regenerate or edit this manifest when resuming an existing experiment.** Checkpoints validate its content hash. For a teammate continuing this project's existing experiments, obtain an **unchanged copy of the original manifest** together with the checkpoints. Rebuilding it on another PC can produce a different source identity or hash, even with the same PGN data.
+Open `outputs/puzzles.html` in a browser. Solutions are hidden by default. Do not use confirmation positions to select models or tune training. To freeze a new puzzle sample in a new workspace (not required with the original manifest):
 
-Other evaluation workflows may use separate frozen manifests under `data/processed/`, including the October 2026 Maia confirmation openings. These are also excluded from Git and should be preserved alongside the experiments they belong to.
-
-### Checkpoint distribution
-
-Large `.pt` checkpoints are ignored by Git. We plan to distribute selected reproducibility assets through **GitHub Releases or another shared artifact location**. **No checkpoint download URL is provided here until those assets have actually been uploaded.**
-
-Keep the original relative filenames and directory structure when copying/extracting them:
-
-| Checkpoint or asset | Why it matters |
-| --- | --- |
-| `checkpoints/v0_supervised.pt` | Supervised starting model |
-| `checkpoints/ppo_v0010.pt` through `ppo_v0100.pt` (every ten) | Original historical opponents and V100 starting point |
-| `checkpoints/ppo_scale_latest/s0049.pt` | 36,928-game latest-only model, also used by the current Lichess bot |
-| `checkpoints/ppo_batch_continue/s0026.pt`, `s0075.pt`, `s0124.pt` | Latest-only 50K, 75K, and 100K milestones |
-| `checkpoints/ppo_historical_v100/sXXXX.pt` | Historical-pool milestones and archived ancestors |
-| `checkpoints/ppo_historical_v100/latest.pt` | Resumable historical progress, including optimizer state |
-| `data/processed/ppo_scale_human_openings.json` | Required fixed training openings for the comparison |
-
-If a teammate is **resuming historical PPO**, they must receive the original V0/V10/.../V100 files, the original opening manifest, and the historical branch's `latest.pt` **plus the archived historical checkpoints needed by that step**. Sending only `latest.pt` is insufficient because the resumed learner samples earlier models as opponents.
-
-Checkpoint verification intentionally rejects changes to source checkpoints, model configuration, opening manifests, or archived history. Keep copies of checkpoints you intend to use for comparisons. Do not mix files from different experimental branches.
-
-## Training experiments
-
-All commands below run from the repository root using Windows CMD. Training can be interrupted and restarted from its last successfully saved iteration; verify the saved state in the logs before changing anything.
-
-### Historical-opponent PPO (main experiment)
-
-```cmd
-run.cmd ppo-historical-smoke
-run.cmd ppo-historical-600k
+```bat
+run.cmd evaluate puzzles download
+run.cmd evaluate puzzles prepare --dev 300 --confirm 300 --max-rows 500000
 ```
 
-The smoke test checks the original source checkpoint, runs focused tests, collects eight short games, and updates model weights **in memory only**. It does not save smoke-test checkpoints or output metrics.
+Run a small read-only evaluation, then the full selected-checkpoint comparison. The Windows `set` below collects the five model paths and is reused in Section 9; for another shell pass the five `--checkpoint label=path` arguments directly.
 
-The full run starts at original V100 (**11,840 cumulative PPO games**) and uses **512 games per new iteration**:
-
-| Opponent category | Games per iteration | Share |
-| --- | ---: | ---: |
-| Frozen current learner | 128 | 25% |
-| Five most recent archived ancestors | 256 | 50% |
-| Sampled older archived ancestors | 128 | 25% |
-
-Each human opening is played with both learner colors against the same selected opponent. Only the learner's experience updates the policy. PPO uses a 240-ply cutoff, two optimization epochs per iteration, minibatches of 64, and a learning rate of `1e-5` in this branch.
-
-**Important:** The historical branch starts from **original V100**, *not* from the later 100K latest-only model. It never samples future latest-only branch checkpoints as historical opponents.
-
-| Historical step | Cumulative PPO games | Command to reach it |
-| ---: | ---: | --- |
-| 49 | 36,928 | `run.cmd ppo-historical-37k` |
-| 75 | 50,240 | `run.cmd ppo-historical-50k` |
-| 124 | 75,328 | `run.cmd ppo-historical-75k` |
-| 173 | 100,416 | `run.cmd ppo-historical-100k` |
-| 367 | 199,744 | `run.cmd ppo-historical-200k` |
-| 563 | 300,096 | `run.cmd ppo-historical-300k` |
-| 758 | 399,936 | `run.cmd ppo-historical-400k` |
-| 953 | 499,776 | `run.cmd ppo-historical-500k` |
-| 1,149 | 600,128 | `run.cmd ppo-historical-600k` |
-
-The trainer saves:
-
-- `checkpoints/ppo_historical_v100/latest.pt` after every completed iteration.
-- Permanent branch archives every ten iterations **plus** selected matched-budget milestones.
-- `outputs/ppo_historical_v100_metrics.csv` with iteration-level metrics.
-- `outputs/ppo_historical_v100_opponents.csv` with opponent-level results.
-
-Report the most recently saved iteration:
-
-```cmd
-run.cmd ppo-historical-report
+```bat
+set "MODELS=--checkpoint v0=checkpoints/v0_supervised.pt --checkpoint early17k=checkpoints/ppo_scale_latest/s0010.pt --checkpoint ppo100k=checkpoints/ppo_batch_continue/s0124.pt --checkpoint latest600k=checkpoints/ppo_batch_continue/s1100.pt --checkpoint pool600k=checkpoints/ppo_historical_v100/s1149.pt"
+run.cmd evaluate puzzles eval --partition dev --limit 9 --output outputs/puzzle_smoke_new.csv %MODELS%
+run.cmd evaluate puzzles eval --partition dev --output outputs/puzzle_dev_new.csv %MODELS%
+run.cmd plot puzzle --csv outputs/puzzle_dev_new.csv --outdir outputs/puzzle_charts
 ```
 
-Re-running the same training target resumes when its checkpoint/configuration is consistent. For a longer target there is also `run.cmd ppo-historical-1m`. **Avoid running two GPU training jobs at the same time on the same GPU.**
+Full original checkpoint sweep (requires all saved models):
 
-### Latest-only PPO (comparison branch)
-
-The reference latest-only model is:
-
-```text
-checkpoints/ppo_scale_latest/s0049.pt
+```bat
+run.cmd evaluate puzzle-sweep list
+run.cmd evaluate puzzle-sweep eval --partition dev
+run.cmd evaluate puzzle-sweep report --partition dev --plots
 ```
 
-It also starts from original V100 and reaches **36,928 cumulative PPO games**, but trains against the latest frozen model rather than the historical pool. Its batched continuation begins from S49.
+Optional independent tactical confirmation on the five selected checkpoints (not yet run in the original results):
 
-```cmd
-run.cmd ppo-continue-smoke
-run.cmd ppo-continue-50k
-run.cmd ppo-continue-75k
-run.cmd ppo-continue-100k
-run.cmd ppo-continue-600k
-run.cmd ppo-continue-report
+```bat
+run.cmd evaluate puzzles eval --partition confirm --output outputs/puzzle_confirm_selected.csv %MODELS%
 ```
 
-The branches use separate directories, so running either command does not intentionally overwrite the other branch's checkpoints. The latest-only branch and historical branch do not have perfectly matched rollout implementations in all early iterations; see the reproducibility notes below.
+The published sweep has 45,900 rows and 153 model summaries. The raw per-step CSV includes actual solver FENs, predicted/reference moves, entropy and probabilities. The gallery and plotting scripts are read-only; no puzzle labels feed PPO training.
 
-### Other research commands
+## 9. Stockfish position evaluation
 
-| Command | Purpose |
-| --- | --- |
-| `run.cmd ppo-batch-smoke` | Test batched PPO rollout behavior |
-| `run.cmd ppo-batch-bench` | Benchmark batched versus serial rollout |
-| `run.cmd ppo-scale-report` | Report original pool/latest PPO scaling comparison |
-| `run.cmd ppo-diagnose` | Analyze self-play PPO behavior |
-| `run.cmd ppo-policy-test` | Compare policy behavior under greedy versus sampled moves |
-| `run.cmd ppo-temperature` | Explore sampling temperature and policy entropy |
-| `run.cmd championship` | Frozen neural-checkpoint tournament without search |
-| `run.cmd research-snapshot` | Create a local research snapshot |
+Install Stockfish separately at `engines/stockfish.exe`. Use the exact recorded binary for the original confirmation: SHA-256 `45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0`. On a new platform/engine version, treat results as an independent evaluation, not the original locked test.
 
-Many of these commands require particular already-trained checkpoints. The basic `run.cmd tests` command is the first step after cloning.
+The original small position benchmark (300 dev + 300 confirm source games) provided the exclusion history. V2 uses 3,000 development source games, each providing one natural position and one two-ply modified position. The later confirmation uses 3,000 disjoint source games with the same quotas. Phase is based on ply ranges; synthetic modifications do not necessarily increase difficulty. Reference move and candidate move are evaluated at equal node budgets, one thread, cleared hash. The primary metric is mean capped centipawn loss; the reference engine is not ground truth. Source-game clusters preserve both conditions for inference. Seeds: original 6412026, V2 6412027, confirmation 6412029; V3 primary cluster bootstrap seed 6412030, 5,000 draws. The original manifests are already supplied; do not regenerate them for an exact reproduction.
 
-## Evaluation and saved results
-
-### Maia benchmarks
-
-Maia is an external neural chess opponent. We use Maia through **Lc0 in policyhead mode**, which chooses moves from its policy without tree search. It is an evaluation opponent, **not** a reward source or a teacher during PPO.
-
-1. Download the Maia weights:
-
-   ```cmd
-   run.cmd maia-download
-   ```
-
-2. Install a compatible Windows `lc0.exe` and its required DLLs under `benchmarks/lc0/`, or set `LC0_PATH` to the installed executable. The evaluation code creates/uses `lc0-policyhead.exe` so that Maia is run without MCTS.
-3. Prepare benchmark starts (requires the September archive):
-
-   ```cmd
-   run.cmd maia-prepare
-   ```
-
-4. Run a small validation, then an evaluation:
-
-   ```cmd
-   run.cmd maia-smoke
-   run.cmd maia-eval
-   ```
-
-The independent October 2026 confirmation uses separate held-out data:
-
-```cmd
-run.cmd maia-confirm-prepare
-run.cmd maia-confirm-smoke
-run.cmd maia-confirm-eval
-run.cmd maia-confirm-report
+```bat
+REM Set MODELS as shown in Section 8.
+run.cmd evaluate stockfish eval --limit 5 --nodes 2000 --stockfish engines/stockfish.exe --output outputs/stockfish_smoke_new.csv %MODELS%
+run.cmd evaluate stockfish eval --nodes 100000 --stockfish engines/stockfish.exe --output outputs/stockfish_v2_3000games.csv %MODELS%
+run.cmd evaluate stockfish-confirm preflight
+run.cmd evaluate stockfish-confirm eval
+run.cmd evaluate stockfish-confirm report
 ```
 
-The milestone scripts compare additional latest-only checkpoints on the saved evaluation setup:
+The V3 evaluator checks the exact original checkpoints, engine, development manifest and confirmation protocol; it does not accept newly trained weights as an original confirmation. For a fresh independent model comparison, use `run.cmd evaluate stockfish eval` with the new checkpoint paths on the fixed development positions and prespecify a new confirmation protocol before evaluating a fresh held-out set. For historical preparation only in a separate workspace: `run.cmd evaluate positions prepare --stream-october --dev 300 --confirm 300`, then `run.cmd evaluate stockfish prepare --stream-october --dev 3000`, then `run.cmd evaluate stockfish-confirm prepare --stream-october`. These commands require official October data and preserve exclusion identities. The confirmation report's only primary hypothesis is latest600k minus V0 in mean capped loss. Other contrasts are exploratory.
 
-```cmd
-run.cmd ppo-milestone-smoke
-run.cmd ppo-milestone-eval
-run.cmd ppo-milestone-report
+## 10. Competitive tournament and search baselines
+
+**Important:** the refactored evaluator writes `outputs/final_tournament_refactored/` (or `outputs/final_tournament_independent_refactored/` for `--independent-run`). It hashes all active source modules; the historical records and original source lock are preserved in `results/` and the separate local archives. Never copy the old locked `manifest.json` or `games.jsonl` into the new output directory. For exact historical resumption, use the original code and original Git/environment identity. A rerun of the same numerical protocol is not a bit-identical resumption.
+
+
+Download Maia neural weights (`run.cmd evaluate maia-download`, for 1100/1500/1900). Install a compatible Lc0 v0.32+ Windows executable and DLLs at `benchmarks/lc0/lc0.exe` or set `LC0_PATH` to the executable. The benchmark selects `lc0-policyhead.exe` and verifies `policyhead` mode, using `go nodes 1` without MCTS. Set `MAIA_LC0_BACKEND` only if needed for the environment, and keep it constant for resumed runs. Stockfish ladder requires `engines/stockfish.exe` and the appropriate UCI options. The external weights and executables are not part of the repository.
+
+For the original five frozen checkpoints, restore the original PPO training-start manifest (Section 4); `prepare` validates earlier exclusion manifests and all opening identities. Do not copy original archived `manifest.json`, locks or games into a new `outputs/` directory. The saved tournament config includes source hashes, Python/PyTorch, platform, backend, GPU and Git HEAD: a new checkout or different environment will correctly refuse to append to the old run. A fresh output directory creates a new run manifest without overwriting the published results. Original exact resumption requires matching all those settings.
+
+```bat
+run.cmd evaluate tournament prepare
+run.cmd evaluate tournament preflight
+run.cmd evaluate tournament smoke
+run.cmd evaluate tournament maia1900
+run.cmd evaluate tournament headtohead
+run.cmd evaluate tournament maia1500
+run.cmd evaluate tournament maia1100
+run.cmd evaluate search stockfish-ladder
+run.cmd evaluate search value-lookahead
+run.cmd evaluate search report
+run.cmd evaluate tournament report
 ```
 
-### Current findings
+For newly trained checkpoints use the explicitly independent tournament entry point instead: `run.cmd evaluate tournament --independent-run prepare`, followed by `preflight`, `smoke`, `maia1900`, `headtohead`, `maia1500`, `maia1100`, `stockfish-ladder`, `value-lookahead`, `baseline-report`, `report`, each with the same `run.cmd evaluate tournament --independent-run` prefix. This generates separate outputs and a separate opening manifest against the earlier exclusion history; it pins newly trained weights rather than passing them off as the original. The original numerical algorithms are retained with reorganized imports; the refactored source receives new hashes. The new route has not been engine-tested in this cleanup environment. Its new opening set is not claimed to be disjoint from the previous final tournament; it is a separate rerun of the protocol, not a new prespecified confirmation of the published findings.
 
-In a prior **512-game per-model** evaluation against Maia1900, the observed game scores were:
+| Stage | Games | Design |
+|---|---:|---|
+| Maia 1900 | 5,120 | 512 paired openings × 2 colors × 5 models |
+| Head-to-head | 2,048 | 256 paired openings × 2 colors × 4 matchups |
+| Maia 1500 | 2,560 | 256 paired openings × 2 colors × 5 models |
+| Maia 1100 | 1,280 | 128 paired openings × 2 colors × 5 models |
+| Stockfish ladder | 1,500 | 50 pairs × 2 colors × 3 models × 5 UCI_Elo settings, 100ms/move |
+| Depth-1 value lookahead | 512 | 128 pairs × 2 colors × 2 models, matched Maia 1900 greedy subset |
+| **Total** | **13,020** | excludes 12 smoke games |
 
-| Model | Wins | Draws | Losses | Score |
-| --- | ---: | ---: | ---: | ---: |
-| Supervised V0 | 133 | 153 | 226 | 40.92% |
-| Latest-only S49 (36,928 games) | 166 | 137 | 209 | 45.80% |
-| Latest-only ~50K | 181 | 149 | 181 | 50.00%* |
-| Latest-only ~75K | 189 | 139 | 184 | 50.49% |
-| Latest-only ~100K | 200 | 137 | 175 | 52.44% |
+The opening selection seed is 64120261124; primary bootstrap seed 64120261125, 20,000 resamples of opening clusters. The primary test is the difference in paired Maia 1900 score of latest600k and PPO 100K. Unfinished games do not count as draws. Logs record exact UCI continuations and metadata, and can resume under the matching configuration. The first stage uses 400 additional plies as a cap. Source-game IDs were excluded where available; older opening manifests lack IDs, and the final starts all came from October 1. See `results/tournaments/manifest.json`, `locks/`, `model_cards/`, `primary_predeclared_test.json`, and each summary for the actual configuration. The Stockfish ladder levels are configured engine difficulty, not calibrated human ratings. The depth-1 baseline evaluates successor values with terminal outcomes and correct side-to-move perspective; it is not used by the deployed policy.
 
-\* The ~50K evaluation also contained one truncated game. The reported 50.00% is the score across completed games. These results describe the **latest-only** learning curve and are not results for the ongoing historical branch.
+## 11. Recreate figures and inspect results without checkpoints
 
-These results indicate improvement relative to V0 in this evaluation, but differences between adjacent milestones are not necessarily statistically significant. Evaluation positions, paired games, confidence intervals, and checkpoint provenance matter when interpreting these numbers.
+The published results are separated from `outputs/` to prevent accidental mixing with a rerun. `results/figures/` contains the full statistical figure pack and training diagnostic plots. The original raw records are supplied in the companion local research-assets archive, extracted to `raw/`. Its training-start data must not be published. No models or engines are needed to regenerate the figures.
 
-### Tracked output files
-
-The repository includes selected `outputs/*.csv` and `outputs/*.json` metrics and summaries. The current `.gitignore` excludes datasets, model weights, and raw `.jsonl` game traces by default. This keeps the normal Git checkout small but means raw game-level replay files may need to be shared separately for some analyses.
-
-For the historical branch, start with:
-
-```text
-outputs/ppo_historical_v100_metrics.csv
-outputs/ppo_historical_v100_opponents.csv
+```bat
+run.cmd figures --input raw --output outputs/figures
+run.cmd training-plots --input results/training --output outputs/training_figures
 ```
 
-Compare checkpoints at **the same cumulative game count** and evaluate both against the **same fixed opponent/openings**, not just against their respective training opponents.
+The first command reads all 13,020 raw games, both 30,000-row Stockfish tables and the 45,900-row puzzle table; it produces PNG/SVG, a combined PDF, plotted-data CSVs and `figure_index.md`. It preserves the primary intervals and uses 10,000 bootstrap draws with seed 64120261130 for newly calculated exploratory intervals. The second generates supervised accuracy/loss and PPO training diagnostics, including policy/value loss, entropy, KL, clipping, explained variance, self-play score, truncation and throughput estimates. A 25-step trailing mean is explicitly identified. Self-play score against changing opponents is not independent strength. The early scale CSV counts only games after V100, so 11,840 is added for the cumulative x-axis.
 
-## Playing on Lichess
+Use `results/puzzles/puzzle_sweep_dev_checkpoint_metrics.csv` for the full checkpoint curve, `results/stockfish/stockfish_v2_confirmation_3000games_confirmation_report.json` for the prespecified move-loss test, `results/tournaments/final_stats.csv` and `search_baselines_summary.json` for competitive comparisons, and `results/training/` for the original training logs. `results/historical/` holds compact earlier experimental summaries. The raw archive includes full PGN replay and individual predictions. To run old historical plot commands, use the respective original modules with explicit raw CSV input; the main figure generator does not require the original locked tournament environment.
 
-`lichess_live.py` currently serves the frozen **latest-only S49** model. **It does not load the newest historical checkpoint automatically.**
+## 12. Optional online play
 
-First check the local move selection with:
+Use a dedicated Lichess BOT account; never upgrade a normal personal account. Create a valid API token with `bot:play`. Set it in the current terminal, never in source or Git. The default is casual standard 3+2 and one game at a time.
 
-```cmd
-run.cmd lichess-selftest
+```bat
+run.cmd lichess selftest
+set "LICHESS_BOT_TOKEN=YOUR_TOKEN"
+run.cmd lichess check
+run.cmd lichess play
 ```
 
-For online play, create a dedicated Lichess bot account and a valid personal API token with the required BOT/play permissions. **Do not upgrade a normal personal account:** the bot upgrade is irreversible and intended for a new, eligible zero-game account.
+Set `LICHESS_ALLOW_RATED=1` only if desired. Optionally set `LICHESS_ALLOWED_CHALLENGER` to restrict incoming challenges. `run.cmd lichess play --s49` selects the earlier model for historical demonstrations; `lichess` selects the final 600K. The local final checkpoint passed its original self-test, but the supplied run did not authenticate because the token was absent. The shared bot implementation does not train or modify weights; controlled live-opponent training is not established by this project.
 
-In one Command Prompt window:
+## 13. Scientific limitations and reproducibility checklist
 
-```cmd
-set "LICHESS_BOT_TOKEN=REPLACE_WITH_YOUR_TOKEN"
-run.cmd lichess-check
-run.cmd lichess-play
-```
+- The original runs used a single training trajectory per branch, with different early rollout implementations. Paired evaluation CIs measure evaluation variability, not training-seed uncertainty.
+- The tactical development peak was selected after examining many checkpoints. Independent confirmation and multiple-seed ablations remain future work.
+- Stockfish scores, agreement, and confidence measure different properties. A narrowly negative CI is marginal evidence, not a proof of a general causal mechanism. Temperature scaling cannot change greedy argmax rankings. Policy probabilities are not inherently calibrated probabilities of agreement with Stockfish.
+- Held-out source games and modified positions support generalization within tested conditions, not proof that no board position was memorized.
+- `chess_rl/training/supervised.py` and the original training/evaluation modules are retained. Fresh reproduction may differ across hardware, libraries and training randomness. Record configuration and versions; never disable original hash checks or mix results. The grouped CLI, module merges and independent-run routes are cleanup additions, not newly validated training runs.
+- Before Gradescope submission, run `run.cmd tests` from a clean clone, `run.cmd model`, and (with separately provided weights) a local inference and evaluation smoke test. Check that only intended source, compact metrics and evaluation manifests are tracked. Never commit `.pt`, raw training archives, shards, training-start manifests, engine binaries or credentials. Submission instructions: [EE 641 Gradescope guide](https://ee641.usc-ece.com/project/submit-gradescope.html).
 
-The bot accepts **standard casual 3+2** challenges by default and handles one game at a time. Optionally restrict challengers:
+### Refactor validation
 
-```cmd
-set "LICHESS_ALLOWED_CHALLENGER=lichess_username"
-```
+- Static Python parsing and internal import-path/symbol checks succeeded.
+- The dependency-light suite (`python -m chess_rl tests tests/test_cli.py tests/test_objective_core.py tests/test_final_tournament.py`) passed 13 tests, covering CLI routing, presets, PPO math/gradients and paired tournament inference.
+- Recomputed the complete primary test and all 19 Maia/direct-match summaries from the 13,020 original game rows; results match the published JSON exactly, including each match's specified bootstrap seed. All 220 published result files and seven evaluation manifests are unchanged byte-for-byte.
+- Compared all function bodies in merged PPO objectives, detailed update metrics, batched rollouts, final tournament statistics and the extracted game-third sampling helpers against the pre-refactor source; they match structurally.
+- The full test suite still requires local verification: python-chess and zstandard were not installed in the refactor environment, and package installation was unavailable. No network inference, GPU training, engine match, or Lichess connection was rerun as part of this refactor.
 
-Do not commit or paste an actual API token into the repository, logs, or support messages. An HTTP 401 with `No such token` indicates Lichess did not accept the credential.
-
-If using a separate training window at the same time, account for shared GPU memory and utilization. The Lichess integration runs inference; it does not train or update the selected checkpoint.
-
-## Reproducibility and known limitations
-
-- **No automatic checkpoint installer yet.** A source-only clone does not include training state or the opening manifest. Selected checkpoints and matching artifacts must be published/shared separately before full cross-machine reproduction is possible.
-- **Preserve original experiment assets.** The historical trainer checks checkpoint hashes, the V100 optimizer/history, archived opponents, and the saved opening-manifest checksum. Copy the *exact* manifest, not a newly generated approximation.
-- **Machine-specific dataset identity.** The opening-preparation script stores the source PGN path, file size, and modification time in its manifest. If a teammate regenerates a manifest on a new machine, it may differ even if the source games are similar. For continuing the same experiment, transfer the original manifest unchanged.
-- **Training requires substantial compute.** CUDA performance, available VRAM, disk space, and opponent cache overhead can affect memory requirements and runtime. We have not verified the long run on a second PC.
-- **Not a perfectly controlled ablation yet.** The original latest-only experiment used serial rollouts for its first 49 steps; the new V100 historical branch uses batched rollouts immediately. Although both start from the same V100 model and optimizer state, implementation/RNG differences can affect outcomes. A stronger study would repeat both methods with matched rollout code and multiple random seeds.
-- **Sparse and truncated rewards.** Win/draw/loss is the learning signal. A 240-ply cap uses bootstrapping for unfinished games; increasing draw or truncation rates should be investigated.
-- **Performance must be measured externally.** A higher win rate against changing archived opponents does not prove higher chess strength. Maia results, direct branch matches, and fixed test openings are the meaningful comparisons.
-- **Windows-first tooling.** `run.cmd` targets Windows. A teammate using Linux/macOS will need to run the Python modules directly and adapt paths/environment setup.
-- **Training outputs change.** Git commits capture metrics at the time of staging. New rows written during ongoing training are not automatically uploaded.
-
-## Common problems
-
-| Error / symptom | Likely cause / next action |
-| --- | --- |
-| `ModuleNotFoundError` | Activate/use `.venv`, or rerun the launcher's dependency installation |
-| CUDA is unavailable | Confirm an NVIDIA GPU, driver, and CUDA-enabled PyTorch installation |
-| `Missing original checkpoints` | Obtain the matching V0 and V10–V100 checkpoint files |
-| `Human opening manifest missing` | Obtain the exact original manifest, or prepare a **new** one only when beginning an independent experiment |
-| Manifest / SHA256 / configuration mismatch | Do not bypass the check; verify that all checkpoints and manifests belong to the same run |
-| Maia weights missing | Run `run.cmd maia-download` |
-| Lc0 executable missing | Install the Lc0 executable/DLLs, or configure `LC0_PATH` |
-| Lichess HTTP 401 `No such token` | Supply a fresh, valid `LICHESS_BOT_TOKEN` in the **same CMD window** |
-| Training appears to have stopped | Look for the latest `Saved ... step` line; restart the same resumable command after resolving the error |
-| GPU out-of-memory | Close other GPU workloads and check model/cache usage before changing batch sizes (changing settings mid-run may invalidate resumability) |
-
-## Repository and project notes
-
-Repository: [ArenAshikian/ee641-Project](https://github.com/ArenAshikian/ee641-Project)
-
-This repository is intended to make the implementation and experimental evidence available to project teammates. Large research assets are kept out of normal Git history, while source code, tests, configurations, and compact metrics are versioned.
-
-*The README documents the implementation snapshot as of November 6, 2026. It does not claim that the 600K historical run has finished or that the code has already been validated on every teammate's machine.*
+The original project implementation and results were developed with AI assistance as documented in the status report; experimental numbers are from our own runs. Cleanup additions organize and document that work, and do not constitute a new model or claim of stronger experimental performance.

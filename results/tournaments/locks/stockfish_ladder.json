@@ -1,0 +1,130 @@
+{
+  "engine_sha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+  "limit_strength": true,
+  "move_time_seconds": 0.1,
+  "openings": 50,
+  "opponent": "Stockfish UCI limited strength; no training labels",
+  "ratings": [
+    1400,
+    1600,
+    1800,
+    2000,
+    2200
+  ],
+  "uci_options": {
+    "Clear Hash": {
+      "default": "None",
+      "max": null,
+      "min": null,
+      "type": "button"
+    },
+    "Debug Log File": {
+      "default": "<empty>",
+      "max": null,
+      "min": null,
+      "type": "string"
+    },
+    "EvalFile": {
+      "default": "nn-1a298aa575a0.nnue",
+      "max": null,
+      "min": null,
+      "type": "string"
+    },
+    "Hash": {
+      "default": "16",
+      "max": 33554432,
+      "min": 1,
+      "type": "spin"
+    },
+    "Move Overhead": {
+      "default": "10",
+      "max": 5000,
+      "min": 0,
+      "type": "spin"
+    },
+    "MultiPV": {
+      "default": "1",
+      "max": 256,
+      "min": 1,
+      "type": "spin"
+    },
+    "NumaPolicy": {
+      "default": "auto",
+      "max": null,
+      "min": null,
+      "type": "string"
+    },
+    "Ponder": {
+      "default": "False",
+      "max": null,
+      "min": null,
+      "type": "check"
+    },
+    "Skill Level": {
+      "default": "20",
+      "max": 20,
+      "min": 0,
+      "type": "spin"
+    },
+    "Syzygy50MoveRule": {
+      "default": "True",
+      "max": null,
+      "min": null,
+      "type": "check"
+    },
+    "SyzygyPath": {
+      "default": "<empty>",
+      "max": null,
+      "min": null,
+      "type": "string"
+    },
+    "SyzygyProbeDepth": {
+      "default": "1",
+      "max": 100,
+      "min": 1,
+      "type": "spin"
+    },
+    "SyzygyProbeLimit": {
+      "default": "7",
+      "max": 7,
+      "min": 0,
+      "type": "spin"
+    },
+    "Threads": {
+      "default": "1",
+      "max": 1024,
+      "min": 1,
+      "type": "spin"
+    },
+    "UCI_Chess960": {
+      "default": "False",
+      "max": null,
+      "min": null,
+      "type": "check"
+    },
+    "UCI_Elo": {
+      "default": "1320",
+      "max": 3190,
+      "min": 1320,
+      "type": "spin"
+    },
+    "UCI_LimitStrength": {
+      "default": "False",
+      "max": null,
+      "min": null,
+      "type": "check"
+    },
+    "UCI_ShowWDL": {
+      "default": "False",
+      "max": null,
+      "min": null,
+      "type": "check"
+    },
+    "nodestime": {
+      "default": "0",
+      "max": 10000,
+      "min": 0,
+      "type": "spin"
+    }
+  }
+}

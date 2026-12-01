@@ -1,0 +1,4 @@
+{
+  "description": "Latest-only final continuation, requires S49 and matching start manifest; independently trained parent is pinned locally.",
+  "command": ["train", "latest", "train", "--independent-run", "--steps", "1100"]
+}

@@ -1,7 +1,7 @@
 """No models, Lc0 process or internet needed for confirmation statistics tests."""
 import unittest
 
-from chess_rl import maia_confirm as c
+from chess_rl.evaluation import maia_confirmation as c
 
 
 def rows_for(model, scores, level='1900'):

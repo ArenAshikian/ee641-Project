@@ -5,9 +5,9 @@ import chess
 import torch
 
 from chess_rl.network import ChessNetwork
-from chess_rl.ppo_batch import rollout_latest_batched
-from chess_rl.ppo_batch_mixed import rollout_mixed_batched
-from chess_rl import ppo_historical_continue as h
+from chess_rl.training.rollouts import rollout_latest_batched
+from chess_rl.training.rollouts import rollout_mixed_batched
+from chess_rl.training import historical as h
 
 
 class TestHistoricalOpponentScheduling(unittest.TestCase):

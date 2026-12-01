@@ -1,0 +1,12 @@
+{
+  "algorithm": "one-ply successor value selection, terminal adjudication, root-policy tie-break",
+  "engine_sha256": "e32164ceb85ab128e6fe5e02d34cf17608d638335ae7d519f82a58c372e9666b",
+  "go_nodes": 1,
+  "maia_weights_sha256": "e2f565f42d7cd9f122557e6dc4eb84e5bbaedceda1d404dc485d3611c7c97a12",
+  "models": [
+    "v0",
+    "latest600k"
+  ],
+  "openings": 128,
+  "opponent_algorithm": "policyhead no tree search"
+}

@@ -1,0 +1,1266 @@
+{
+  "groups": [
+    {
+      "model": "early17k",
+      "condition": "modified",
+      "phase": "endgame",
+      "n": 100,
+      "top1_mean": 0.48,
+      "top3_mean": 0.75,
+      "centipawn_loss_mean": 70.31,
+      "entropy_mean": 0.7389359461771364,
+      "normalized_entropy_mean": 0.25658033025798344,
+      "max_probability_mean": 0.7523535312925982
+    },
+    {
+      "model": "early17k",
+      "condition": "modified",
+      "phase": "middlegame",
+      "n": 100,
+      "top1_mean": 0.58,
+      "top3_mean": 0.77,
+      "centipawn_loss_mean": 89.36,
+      "entropy_mean": 0.794846463424352,
+      "normalized_entropy_mean": 0.23193047609030312,
+      "max_probability_mean": 0.738013559860605
+    },
+    {
+      "model": "early17k",
+      "condition": "modified",
+      "phase": "opening",
+      "n": 100,
+      "top1_mean": 0.48,
+      "top3_mean": 0.79,
+      "centipawn_loss_mean": 49.46,
+      "entropy_mean": 0.932748507573086,
+      "normalized_entropy_mean": 0.2673951518143198,
+      "max_probability_mean": 0.671737467323043
+    },
+    {
+      "model": "early17k",
+      "condition": "normal",
+      "phase": "endgame",
+      "n": 100,
+      "top1_mean": 0.39,
+      "top3_mean": 0.72,
+      "centipawn_loss_mean": 66.15,
+      "entropy_mean": 0.8016912750933952,
+      "normalized_entropy_mean": 0.30169435597537464,
+      "max_probability_mean": 0.7316662507409123
+    },
+    {
+      "model": "early17k",
+      "condition": "normal",
+      "phase": "middlegame",
+      "n": 100,
+      "top1_mean": 0.35,
+      "top3_mean": 0.73,
+      "centipawn_loss_mean": 81.43,
+      "entropy_mean": 0.9874024275961331,
+      "normalized_entropy_mean": 0.28095203813953346,
+      "max_probability_mean": 0.6429743768838132
+    },
+    {
+      "model": "early17k",
+      "condition": "normal",
+      "phase": "opening",
+      "n": 100,
+      "top1_mean": 0.45,
+      "top3_mean": 0.8,
+      "centipawn_loss_mean": 31.38,
+      "entropy_mean": 0.92413729954566,
+      "normalized_entropy_mean": 0.262279539569531,
+      "max_probability_mean": 0.6774408749197367
+    },
+    {
+      "model": "latest600k",
+      "condition": "modified",
+      "phase": "endgame",
+      "n": 100,
+      "top1_mean": 0.49,
+      "top3_mean": 0.77,
+      "centipawn_loss_mean": 76.85,
+      "entropy_mean": 0.5742304156870626,
+      "normalized_entropy_mean": 0.19752023380989847,
+      "max_probability_mean": 0.7976313352347532
+    },
+    {
+      "model": "latest600k",
+      "condition": "modified",
+      "phase": "middlegame",
+      "n": 100,
+      "top1_mean": 0.6,
+      "top3_mean": 0.76,
+      "centipawn_loss_mean": 90.28,
+      "entropy_mean": 0.5708707183492115,
+      "normalized_entropy_mean": 0.16588964618409544,
+      "max_probability_mean": 0.8017568258511473
+    },
+    {
+      "model": "latest600k",
+      "condition": "modified",
+      "phase": "opening",
+      "n": 100,
+      "top1_mean": 0.45,
+      "top3_mean": 0.79,
+      "centipawn_loss_mean": 50.63,
+      "entropy_mean": 0.6930178666450117,
+      "normalized_entropy_mean": 0.19906633878125596,
+      "max_probability_mean": 0.7632210767937251
+    },
+    {
+      "model": "latest600k",
+      "condition": "normal",
+      "phase": "endgame",
+      "n": 100,
+      "top1_mean": 0.39,
+      "top3_mean": 0.72,
+      "centipawn_loss_mean": 59.35,
+      "entropy_mean": 0.5921159925445213,
+      "normalized_entropy_mean": 0.22260859588065735,
+      "max_probability_mean": 0.7968955490771968
+    },
+    {
+      "model": "latest600k",
+      "condition": "normal",
+      "phase": "middlegame",
+      "n": 100,
+      "top1_mean": 0.4,
+      "top3_mean": 0.75,
+      "centipawn_loss_mean": 74.24,
+      "entropy_mean": 0.740600794180165,
+      "normalized_entropy_mean": 0.21032175564956404,
+      "max_probability_mean": 0.7410237201186567
+    },
+    {
+      "model": "latest600k",
+      "condition": "normal",
+      "phase": "opening",
+      "n": 100,
+      "top1_mean": 0.44,
+      "top3_mean": 0.77,
+      "centipawn_loss_mean": 34.48,
+      "entropy_mean": 0.7034802446060374,
+      "normalized_entropy_mean": 0.19999036953486535,
+      "max_probability_mean": 0.752241447439462
+    },
+    {
+      "model": "pool600k",
+      "condition": "modified",
+      "phase": "endgame",
+      "n": 100,
+      "top1_mean": 0.53,
+      "top3_mean": 0.78,
+      "centipawn_loss_mean": 67.38,
+      "entropy_mean": 0.5415453208498014,
+      "normalized_entropy_mean": 0.18978965435838982,
+      "max_probability_mean": 0.8075229108726638
+    },
+    {
+      "model": "pool600k",
+      "condition": "modified",
+      "phase": "middlegame",
+      "n": 100,
+      "top1_mean": 0.63,
+      "top3_mean": 0.79,
+      "centipawn_loss_mean": 82.64,
+      "entropy_mean": 0.5729550070276257,
+      "normalized_entropy_mean": 0.16588432689544047,
+      "max_probability_mean": 0.7997299525860829
+    },
+    {
+      "model": "pool600k",
+      "condition": "modified",
+      "phase": "opening",
+      "n": 100,
+      "top1_mean": 0.44,
+      "top3_mean": 0.74,
+      "centipawn_loss_mean": 56.95,
+      "entropy_mean": 0.7428036915086212,
+      "normalized_entropy_mean": 0.21091556192992755,
+      "max_probability_mean": 0.733061195779834
+    },
+    {
+      "model": "pool600k",
+      "condition": "normal",
+      "phase": "endgame",
+      "n": 100,
+      "top1_mean": 0.37,
+      "top3_mean": 0.74,
+      "centipawn_loss_mean": 64.92,
+      "entropy_mean": 0.6248829456166486,
+      "normalized_entropy_mean": 0.2295512846182347,
+      "max_probability_mean": 0.7911319133669239
+    },
+    {
+      "model": "pool600k",
+      "condition": "normal",
+      "phase": "middlegame",
+      "n": 100,
+      "top1_mean": 0.42,
+      "top3_mean": 0.79,
+      "centipawn_loss_mean": 63.71,
+      "entropy_mean": 0.7677211394972242,
+      "normalized_entropy_mean": 0.2173064419726801,
+      "max_probability_mean": 0.7404411421007002
+    },
+    {
+      "model": "pool600k",
+      "condition": "normal",
+      "phase": "opening",
+      "n": 100,
+      "top1_mean": 0.42,
+      "top3_mean": 0.79,
+      "centipawn_loss_mean": 25.27,
+      "entropy_mean": 0.7892058158941938,
+      "normalized_entropy_mean": 0.22408188924205652,
+      "max_probability_mean": 0.7269952116816917
+    },
+    {
+      "model": "ppo100k",
+      "condition": "modified",
+      "phase": "endgame",
+      "n": 100,
+      "top1_mean": 0.5,
+      "top3_mean": 0.76,
+      "centipawn_loss_mean": 82.96,
+      "entropy_mean": 0.576530193282942,
+      "normalized_entropy_mean": 0.2000930552339146,
+      "max_probability_mean": 0.8076748939440473
+    },
+    {
+      "model": "ppo100k",
+      "condition": "modified",
+      "phase": "middlegame",
+      "n": 100,
+      "top1_mean": 0.58,
+      "top3_mean": 0.81,
+      "centipawn_loss_mean": 75.54,
+      "entropy_mean": 0.6024224737102345,
+      "normalized_entropy_mean": 0.1726192143414612,
+      "max_probability_mean": 0.7911231828116465
+    },
+    {
+      "model": "ppo100k",
+      "condition": "modified",
+      "phase": "opening",
+      "n": 100,
+      "top1_mean": 0.43,
+      "top3_mean": 0.77,
+      "centipawn_loss_mean": 66.38,
+      "entropy_mean": 0.753611682350406,
+      "normalized_entropy_mean": 0.21658146795523803,
+      "max_probability_mean": 0.7247476574981387
+    },
+    {
+      "model": "ppo100k",
+      "condition": "normal",
+      "phase": "endgame",
+      "n": 100,
+      "top1_mean": 0.37,
+      "top3_mean": 0.73,
+      "centipawn_loss_mean": 71.84,
+      "entropy_mean": 0.6282971301751659,
+      "normalized_entropy_mean": 0.23935626094117912,
+      "max_probability_mean": 0.7813634562985637
+    },
+    {
+      "model": "ppo100k",
+      "condition": "normal",
+      "phase": "middlegame",
+      "n": 100,
+      "top1_mean": 0.44,
+      "top3_mean": 0.72,
+      "centipawn_loss_mean": 65.78,
+      "entropy_mean": 0.7462361845964753,
+      "normalized_entropy_mean": 0.21246661781662626,
+      "max_probability_mean": 0.7316886304966351
+    },
+    {
+      "model": "ppo100k",
+      "condition": "normal",
+      "phase": "opening",
+      "n": 100,
+      "top1_mean": 0.45,
+      "top3_mean": 0.78,
+      "centipawn_loss_mean": 35.48,
+      "entropy_mean": 0.738017289724023,
+      "normalized_entropy_mean": 0.20937198145928723,
+      "max_probability_mean": 0.7339234844399671
+    },
+    {
+      "model": "v0",
+      "condition": "modified",
+      "phase": "endgame",
+      "n": 100,
+      "top1_mean": 0.48,
+      "top3_mean": 0.74,
+      "centipawn_loss_mean": 85.99,
+      "entropy_mean": 1.2048239449270988,
+      "normalized_entropy_mean": 0.42055029963740387,
+      "max_probability_mean": 0.6048435368920844
+    },
+    {
+      "model": "v0",
+      "condition": "modified",
+      "phase": "middlegame",
+      "n": 100,
+      "top1_mean": 0.58,
+      "top3_mean": 0.79,
+      "centipawn_loss_mean": 82.07,
+      "entropy_mean": 1.3540066560050823,
+      "normalized_entropy_mean": 0.3878021120469481,
+      "max_probability_mean": 0.560990353187625
+    },
+    {
+      "model": "v0",
+      "condition": "modified",
+      "phase": "opening",
+      "n": 100,
+      "top1_mean": 0.5,
+      "top3_mean": 0.79,
+      "centipawn_loss_mean": 53.83,
+      "entropy_mean": 1.415488637082166,
+      "normalized_entropy_mean": 0.4019654062150664,
+      "max_probability_mean": 0.5271370659226156
+    },
+    {
+      "model": "v0",
+      "condition": "normal",
+      "phase": "endgame",
+      "n": 100,
+      "top1_mean": 0.42,
+      "top3_mean": 0.74,
+      "centipawn_loss_mean": 65.28,
+      "entropy_mean": 1.2729325516144607,
+      "normalized_entropy_mean": 0.4691573081399252,
+      "max_probability_mean": 0.5848760145352764
+    },
+    {
+      "model": "v0",
+      "condition": "normal",
+      "phase": "middlegame",
+      "n": 100,
+      "top1_mean": 0.37,
+      "top3_mean": 0.7,
+      "centipawn_loss_mean": 79.39,
+      "entropy_mean": 1.477837197027862,
+      "normalized_entropy_mean": 0.4181208528245948,
+      "max_probability_mean": 0.5145827660614561
+    },
+    {
+      "model": "v0",
+      "condition": "normal",
+      "phase": "opening",
+      "n": 100,
+      "top1_mean": 0.46,
+      "top3_mean": 0.79,
+      "centipawn_loss_mean": 30.15,
+      "entropy_mean": 1.3477517731817394,
+      "normalized_entropy_mean": 0.38092576405165296,
+      "max_probability_mean": 0.5614270817049821
+    }
+  ],
+  "paired_differences": {
+    "early17k-minus-v0:normal:top1": {
+      "mean_difference": -0.02,
+      "ci95": [
+        -0.05333333333333334,
+        0.016666666666666666
+      ],
+      "independent_source_games": 300
+    },
+    "early17k-minus-v0:normal:top3": {
+      "mean_difference": 0.006666666666666667,
+      "ci95": [
+        -0.02666666666666667,
+        0.04
+      ],
+      "independent_source_games": 300
+    },
+    "early17k-minus-v0:normal:centipawn_loss": {
+      "mean_difference": 1.38,
+      "ci95": [
+        -8.437000000000001,
+        10.213333333333333
+      ],
+      "independent_source_games": 300
+    },
+    "early17k-minus-v0:normal:normalized_entropy": {
+      "mean_difference": -0.14109266377724464,
+      "ci95": [
+        -0.15364346520424227,
+        -0.1301079624758783
+      ],
+      "independent_source_games": 300
+    },
+    "early17k-minus-v0:modified:top1": {
+      "mean_difference": -0.006666666666666667,
+      "ci95": [
+        -0.043333333333333335,
+        0.03
+      ],
+      "independent_source_games": 300
+    },
+    "early17k-minus-v0:modified:top3": {
+      "mean_difference": -0.0033333333333333335,
+      "ci95": [
+        -0.03666666666666667,
+        0.03
+      ],
+      "independent_source_games": 300
+    },
+    "early17k-minus-v0:modified:centipawn_loss": {
+      "mean_difference": -4.253333333333333,
+      "ci95": [
+        -21.555666666666667,
+        12.784583333333327
+      ],
+      "independent_source_games": 300
+    },
+    "early17k-minus-v0:modified:normalized_entropy": {
+      "mean_difference": -0.15147061991227068,
+      "ci95": [
+        -0.16181803877442888,
+        -0.1411173729512677
+      ],
+      "independent_source_games": 300
+    },
+    "early17k-minus-v0:extra_modification_penalty:top1": {
+      "mean_difference": 0.013333333333333334,
+      "ci95": [
+        -0.04,
+        0.06666666666666667
+      ],
+      "independent_source_games": 300
+    },
+    "early17k-minus-v0:extra_modification_penalty:centipawn_loss": {
+      "mean_difference": -5.633333333333334,
+      "ci95": [
+        -25.341583333333332,
+        13.717416666666663
+      ],
+      "independent_source_games": 300
+    },
+    "ppo100k-minus-v0:normal:top1": {
+      "mean_difference": 0.0033333333333333335,
+      "ci95": [
+        -0.04,
+        0.04666666666666667
+      ],
+      "independent_source_games": 300
+    },
+    "ppo100k-minus-v0:normal:top3": {
+      "mean_difference": 0.0,
+      "ci95": [
+        -0.043333333333333335,
+        0.04
+      ],
+      "independent_source_games": 300
+    },
+    "ppo100k-minus-v0:normal:centipawn_loss": {
+      "mean_difference": -0.5733333333333334,
+      "ci95": [
+        -11.297583333333334,
+        9.14025
+      ],
+      "independent_source_games": 300
+    },
+    "ppo100k-minus-v0:normal:normalized_entropy": {
+      "mean_difference": -0.20233635493302682,
+      "ci95": [
+        -0.21888229853081387,
+        -0.18621197827174496
+      ],
+      "independent_source_games": 300
+    },
+    "ppo100k-minus-v0:modified:top1": {
+      "mean_difference": -0.016666666666666666,
+      "ci95": [
+        -0.056666666666666664,
+        0.023333333333333334
+      ],
+      "independent_source_games": 300
+    },
+    "ppo100k-minus-v0:modified:top3": {
+      "mean_difference": 0.006666666666666667,
+      "ci95": [
+        -0.03333333333333333,
+        0.04666666666666667
+      ],
+      "independent_source_games": 300
+    },
+    "ppo100k-minus-v0:modified:centipawn_loss": {
+      "mean_difference": 0.9966666666666667,
+      "ci95": [
+        -15.159416666666667,
+        17.77733333333333
+      ],
+      "independent_source_games": 300
+    },
+    "ppo100k-minus-v0:modified:normalized_entropy": {
+      "mean_difference": -0.20700802678960148,
+      "ci95": [
+        -0.22096567545002893,
+        -0.19392631636395088
+      ],
+      "independent_source_games": 300
+    },
+    "ppo100k-minus-v0:extra_modification_penalty:top1": {
+      "mean_difference": -0.02,
+      "ci95": [
+        -0.08,
+        0.03666666666666667
+      ],
+      "independent_source_games": 300
+    },
+    "ppo100k-minus-v0:extra_modification_penalty:centipawn_loss": {
+      "mean_difference": 1.57,
+      "ci95": [
+        -14.39725,
+        17.783666666666665
+      ],
+      "independent_source_games": 300
+    },
+    "latest600k-minus-v0:normal:top1": {
+      "mean_difference": -0.006666666666666667,
+      "ci95": [
+        -0.05333333333333334,
+        0.04
+      ],
+      "independent_source_games": 300
+    },
+    "latest600k-minus-v0:normal:top3": {
+      "mean_difference": 0.0033333333333333335,
+      "ci95": [
+        -0.03666666666666667,
+        0.043416666666666215
+      ],
+      "independent_source_games": 300
+    },
+    "latest600k-minus-v0:normal:centipawn_loss": {
+      "mean_difference": -2.25,
+      "ci95": [
+        -15.15025,
+        10.255833333333321
+      ],
+      "independent_source_games": 300
+    },
+    "latest600k-minus-v0:normal:normalized_entropy": {
+      "mean_difference": -0.21176106798369546,
+      "ci95": [
+        -0.22928388021566315,
+        -0.19456088748143774
+      ],
+      "independent_source_games": 300
+    },
+    "latest600k-minus-v0:modified:top1": {
+      "mean_difference": -0.006666666666666667,
+      "ci95": [
+        -0.05341666666666667,
+        0.04
+      ],
+      "independent_source_games": 300
+    },
+    "latest600k-minus-v0:modified:top3": {
+      "mean_difference": 0.0,
+      "ci95": [
+        -0.043333333333333335,
+        0.04
+      ],
+      "independent_source_games": 300
+    },
+    "latest600k-minus-v0:modified:centipawn_loss": {
+      "mean_difference": -1.3766666666666667,
+      "ci95": [
+        -21.106916666666667,
+        18.86758333333333
+      ],
+      "independent_source_games": 300
+    },
+    "latest600k-minus-v0:modified:normalized_entropy": {
+      "mean_difference": -0.21594719970805618,
+      "ci95": [
+        -0.2305255546541859,
+        -0.20049259939985054
+      ],
+      "independent_source_games": 300
+    },
+    "latest600k-minus-v0:extra_modification_penalty:top1": {
+      "mean_difference": 0.0,
+      "ci95": [
+        -0.06666666666666667,
+        0.06333333333333334
+      ],
+      "independent_source_games": 300
+    },
+    "latest600k-minus-v0:extra_modification_penalty:centipawn_loss": {
+      "mean_difference": 0.8733333333333333,
+      "ci95": [
+        -21.56383333333333,
+        23.478666666666637
+      ],
+      "independent_source_games": 300
+    },
+    "pool600k-minus-v0:normal:top1": {
+      "mean_difference": -0.013333333333333334,
+      "ci95": [
+        -0.06333333333333334,
+        0.03666666666666667
+      ],
+      "independent_source_games": 300
+    },
+    "pool600k-minus-v0:normal:top3": {
+      "mean_difference": 0.03,
+      "ci95": [
+        -0.013333333333333334,
+        0.07666666666666666
+      ],
+      "independent_source_games": 300
+    },
+    "pool600k-minus-v0:normal:centipawn_loss": {
+      "mean_difference": -6.973333333333334,
+      "ci95": [
+        -19.67683333333333,
+        4.103583333333332
+      ],
+      "independent_source_games": 300
+    },
+    "pool600k-minus-v0:normal:normalized_entropy": {
+      "mean_difference": -0.19908810306106725,
+      "ci95": [
+        -0.21879583230850275,
+        -0.17866709844644899
+      ],
+      "independent_source_games": 300
+    },
+    "pool600k-minus-v0:modified:top1": {
+      "mean_difference": 0.013333333333333334,
+      "ci95": [
+        -0.03,
+        0.06
+      ],
+      "independent_source_games": 300
+    },
+    "pool600k-minus-v0:modified:top3": {
+      "mean_difference": -0.0033333333333333335,
+      "ci95": [
+        -0.043333333333333335,
+        0.04
+      ],
+      "independent_source_games": 300
+    },
+    "pool600k-minus-v0:modified:centipawn_loss": {
+      "mean_difference": -4.973333333333334,
+      "ci95": [
+        -23.706,
+        12.470416666666665
+      ],
+      "independent_source_games": 300
+    },
+    "pool600k-minus-v0:modified:normalized_entropy": {
+      "mean_difference": -0.2145760915718868,
+      "ci95": [
+        -0.23139642666807664,
+        -0.19890637267334366
+      ],
+      "independent_source_games": 300
+    },
+    "pool600k-minus-v0:extra_modification_penalty:top1": {
+      "mean_difference": 0.02666666666666667,
+      "ci95": [
+        -0.043333333333333335,
+        0.09
+      ],
+      "independent_source_games": 300
+    },
+    "pool600k-minus-v0:extra_modification_penalty:centipawn_loss": {
+      "mean_difference": 2.0,
+      "ci95": [
+        -18.946749999999998,
+        21.107583333333327
+      ],
+      "independent_source_games": 300
+    }
+  },
+  "entropy_vs_move_quality": [
+    {
+      "model": "early17k",
+      "condition": "modified",
+      "n": 300,
+      "entropy_cp_loss_correlation": 0.1787925540305225,
+      "entropy_bins": [
+        {
+          "bin": "low",
+          "n": 100,
+          "mean_centipawn_loss": 25.01,
+          "mean_entropy": 0.07060242128364844
+        },
+        {
+          "bin": "medium",
+          "n": 100,
+          "mean_centipawn_loss": 78.34,
+          "mean_entropy": 0.23037320427658806
+        },
+        {
+          "bin": "high",
+          "n": 100,
+          "mean_centipawn_loss": 105.78,
+          "mean_entropy": 0.45493033260236976
+        }
+      ]
+    },
+    {
+      "model": "early17k",
+      "condition": "normal",
+      "n": 300,
+      "entropy_cp_loss_correlation": 0.20345580378769873,
+      "entropy_bins": [
+        {
+          "bin": "low",
+          "n": 100,
+          "mean_centipawn_loss": 20.6,
+          "mean_entropy": 0.09874727745810066
+        },
+        {
+          "bin": "medium",
+          "n": 100,
+          "mean_centipawn_loss": 63.81,
+          "mean_entropy": 0.2786499386842555
+        },
+        {
+          "bin": "high",
+          "n": 100,
+          "mean_centipawn_loss": 94.55,
+          "mean_entropy": 0.4675287175420829
+        }
+      ]
+    },
+    {
+      "model": "latest600k",
+      "condition": "modified",
+      "n": 300,
+      "entropy_cp_loss_correlation": 0.19953492850820254,
+      "entropy_bins": [
+        {
+          "bin": "low",
+          "n": 100,
+          "mean_centipawn_loss": 26.95,
+          "mean_entropy": 0.022122647624632567
+        },
+        {
+          "bin": "medium",
+          "n": 100,
+          "mean_centipawn_loss": 71.42,
+          "mean_entropy": 0.15417989445202288
+        },
+        {
+          "bin": "high",
+          "n": 100,
+          "mean_centipawn_loss": 119.39,
+          "mean_entropy": 0.3861736766985944
+        }
+      ]
+    },
+    {
+      "model": "latest600k",
+      "condition": "normal",
+      "n": 300,
+      "entropy_cp_loss_correlation": 0.18107562145599487,
+      "entropy_bins": [
+        {
+          "bin": "low",
+          "n": 100,
+          "mean_centipawn_loss": 25.18,
+          "mean_entropy": 0.04965791771170654
+        },
+        {
+          "bin": "medium",
+          "n": 100,
+          "mean_centipawn_loss": 55.43,
+          "mean_entropy": 0.19347395050567795
+        },
+        {
+          "bin": "high",
+          "n": 100,
+          "mean_centipawn_loss": 87.46,
+          "mean_entropy": 0.38978885284770237
+        }
+      ]
+    },
+    {
+      "model": "pool600k",
+      "condition": "modified",
+      "n": 300,
+      "entropy_cp_loss_correlation": 0.2177797256021467,
+      "entropy_bins": [
+        {
+          "bin": "low",
+          "n": 100,
+          "mean_centipawn_loss": 36.62,
+          "mean_entropy": 0.02213714952032929
+        },
+        {
+          "bin": "medium",
+          "n": 100,
+          "mean_centipawn_loss": 61.68,
+          "mean_entropy": 0.1663815753902065
+        },
+        {
+          "bin": "high",
+          "n": 100,
+          "mean_centipawn_loss": 108.67,
+          "mean_entropy": 0.3780708182732221
+        }
+      ]
+    },
+    {
+      "model": "pool600k",
+      "condition": "normal",
+      "n": 300,
+      "entropy_cp_loss_correlation": 0.18821490356880893,
+      "entropy_bins": [
+        {
+          "bin": "low",
+          "n": 100,
+          "mean_centipawn_loss": 21.23,
+          "mean_entropy": 0.04705111378058501
+        },
+        {
+          "bin": "medium",
+          "n": 100,
+          "mean_centipawn_loss": 59.54,
+          "mean_entropy": 0.20472364643469693
+        },
+        {
+          "bin": "high",
+          "n": 100,
+          "mean_centipawn_loss": 73.13,
+          "mean_entropy": 0.41916485561768946
+        }
+      ]
+    },
+    {
+      "model": "ppo100k",
+      "condition": "modified",
+      "n": 300,
+      "entropy_cp_loss_correlation": 0.20564921446171636,
+      "entropy_bins": [
+        {
+          "bin": "low",
+          "n": 100,
+          "mean_centipawn_loss": 28.86,
+          "mean_entropy": 0.03366506448557596
+        },
+        {
+          "bin": "medium",
+          "n": 100,
+          "mean_centipawn_loss": 76.17,
+          "mean_entropy": 0.17441242027442835
+        },
+        {
+          "bin": "high",
+          "n": 100,
+          "mean_centipawn_loss": 119.85,
+          "mean_entropy": 0.3812162527706095
+        }
+      ]
+    },
+    {
+      "model": "ppo100k",
+      "condition": "normal",
+      "n": 300,
+      "entropy_cp_loss_correlation": 0.14941011135433252,
+      "entropy_bins": [
+        {
+          "bin": "low",
+          "n": 100,
+          "mean_centipawn_loss": 30.56,
+          "mean_entropy": 0.05892626793837066
+        },
+        {
+          "bin": "medium",
+          "n": 100,
+          "mean_centipawn_loss": 43.28,
+          "mean_entropy": 0.2060488448817356
+        },
+        {
+          "bin": "high",
+          "n": 100,
+          "mean_centipawn_loss": 99.26,
+          "mean_entropy": 0.3962197473969863
+        }
+      ]
+    },
+    {
+      "model": "v0",
+      "condition": "modified",
+      "n": 300,
+      "entropy_cp_loss_correlation": 0.21846328602016146,
+      "entropy_bins": [
+        {
+          "bin": "low",
+          "n": 100,
+          "mean_centipawn_loss": 29.33,
+          "mean_entropy": 0.19042540454414883
+        },
+        {
+          "bin": "medium",
+          "n": 100,
+          "mean_centipawn_loss": 74.04,
+          "mean_entropy": 0.41144156536836113
+        },
+        {
+          "bin": "high",
+          "n": 100,
+          "mean_centipawn_loss": 118.52,
+          "mean_entropy": 0.6084508479869083
+        }
+      ]
+    },
+    {
+      "model": "v0",
+      "condition": "normal",
+      "n": 300,
+      "entropy_cp_loss_correlation": 0.21909943918522884,
+      "entropy_bins": [
+        {
+          "bin": "low",
+          "n": 100,
+          "mean_centipawn_loss": 26.12,
+          "mean_entropy": 0.21553844631988192
+        },
+        {
+          "bin": "medium",
+          "n": 100,
+          "mean_centipawn_loss": 45.47,
+          "mean_entropy": 0.43555775597167623
+        },
+        {
+          "bin": "high",
+          "n": 100,
+          "mean_centipawn_loss": 103.23,
+          "mean_entropy": 0.6171077227246148
+        }
+      ]
+    }
+  ],
+  "interpretation": "Engine quality is a fixed-budget proxy, not proof of chess reasoning or lack of memorization. Modified positions are a synthetic distribution shift.",
+  "settings": {
+    "manifest_sha256": "0f5c493c0119366123b0b9223362a713fb36b2cb3baafd1398fe085702b1e9aa",
+    "partition": "dev",
+    "position_ids": [
+      "486b93eeeec2c1e8bff1",
+      "c21b9821446faea0699b",
+      "5d61309ca9c4394117f1",
+      "1be7f8721c4056abf82b",
+      "316399a94ebc2d1f1e4a",
+      "1b94897ec27d9c83225c",
+      "f37ea47ed5bd9a1b97d5",
+      "3d958b447315025742fd",
+      "40e985f9f78853ee8396",
+      "5d4c3a2a8efc5b923a21",
+      "c87f0e2594d19150b27a",
+      "fd4ad8eb381db3a8818e",
+      "f51be22091ddaa61f967",
+      "44c0742160a2af430043",
+      "76367425d3a850b6fbbe",
+      "7ca4b7a0ffcfbc389c64",
+      "e9dbbb9c3bdd915d2e5b",
+      "b01efcc1e162d0222e5b",
+      "60a2090a7538ca420cf8",
+      "2919c2ee926b791dd56b",
+      "0e84fc2f80e8740619fb",
+      "9b54a219f2d004aa820e",
+      "1cd7581289e752b798e8",
+      "cf10ca4137a4d80feea5",
+      "017e9c9dd061945835ca",
+      "4820a6bffbd2460b1829",
+      "182252100e5ca4af9880",
+      "d63cc9ee333accadfcda",
+      "5d692cbc9b862a04240f",
+      "61753c44306d1910c805",
+      "3f22bd9d0f8475df5002",
+      "fa257bbffef1d7641234",
+      "ee2f630f7ce2b87e70d5",
+      "e204c2b6af93a8a1cc2d",
+      "c7825a7e595f7bb94c6b",
+      "9d4459831c0c3af6aba7",
+      "68811a2a06210ae7e580",
+      "14bb05383a437a5d1877",
+      "5b6618bde2c4265a37f0",
+      "7df44ceba5cd2bde0e3f",
+      "53be0f299b00d48d5832",
+      "b67f220b99d4f3ac172a",
+      "1a533aab4d7c16e3347c",
+      "6bb4afeca24e469f1747",
+      "1e2f68bdb60dfad02fea",
+      "4625b3494b8c26f6f1b2",
+      "ec212524ab5ec4c0dd23",
+      "3c5d6f6dac8182a5f187",
+      "d09949d7602faacef776",
+      "a6e26bb70a247efe4c1d",
+      "8a216cda725a89b8d317",
+      "3dc2ff596106b467f9ef",
+      "62917c78d7c13989020d",
+      "9bc09adec69fef1c0b1c",
+      "a2e0e8088d2af29497d7",
+      "a254c72d0d8fb8f7a6d5",
+      "f3e2d9f60af39fe34a1d",
+      "a7331b6137af5809c07d",
+      "b9f28f3782a8d907fb9f",
+      "0bbe7d08fdb77b88b54e",
+      "05f7d10ff03e7a9a9f01",
+      "c4402c26b0fe0d05b774",
+      "39648243e67b09f5dc5e",
+      "fae81932ea60c9bdbd41",
+      "7fc65abed945e7f5f8a0",
+      "62af0a4a3a2a19663165",
+      "256bc6ee8b068438d173",
+      "c0383bf1ab22a6b04950",
+      "07a021814f0a1a6bae13",
+      "e72e24b8b6b58b50afbc",
+      "651cb261b0207322b4c9",
+      "4bec334c52ba8af95561",
+      "30830ccd35a657a030c6",
+      "3094a8fa6c042ca7c816",
+      "e577e98713d3d88666fd",
+      "a4a62afa5e971bf7f387",
+      "66440171f32eb8b0591c",
+      "5c6071107bde59d610bf",
+      "19171e0cf1f82d97a087",
+      "5f0364d76e77168e0d36",
+      "0862b22011ffb0aaac59",
+      "66421f02bfaf601c2b38",
+      "9ccb216ee80d7f6474a7",
+      "15488ff7f995d8ae20b4",
+      "9a16ac04bae19261c33e",
+      "7b2a16375ab7dd614da0",
+      "ce5bf271a0ca6865b7a5",
+      "9c526486bfa49023e556",
+      "687422b1a3b99d462d0e",
+      "0629217c67c811bf50bb",
+      "6fbaa60c41665719a0be",
+      "52fbd9d349d33d45e21f",
+      "ed5b42aee70e7992279d",
+      "93dc4723fc44b250b4ea",
+      "0b7c34862f1b187d5545",
+      "6a4dadb62d48aea885af",
+      "aec8946bfd4a93cfc8f5",
+      "1af9965894b42a6afe52",
+      "258eeca1852c72f6474c",
+      "7bbb2a83dc08b175ae92",
+      "dbbbfc303d84d4e002c7",
+      "82a1cddb18f19a5fc3d0",
+      "887a8c4a002010473b36",
+      "f18ebcf3d11b2d2de9f3",
+      "6433ea31fac452eaec84",
+      "3ed9ca41477ce8658606",
+      "ae25b4b9f45ebfa9987a",
+      "f64d7df8b39e43cea035",
+      "8592a98ed2a35d84317a",
+      "9ae27cdca75ddc2e576d",
+      "3c1396bc3ec6388e0282",
+      "4384bfbaf957719be413",
+      "19db2b2edddc00324a7a",
+      "118d2562d5ca04a0070f",
+      "600a57076e0bdf70523b",
+      "aa0b56cd0e480e3e3ba0",
+      "c7add7eddebb5cc30722",
+      "c758903505d4a7164808",
+      "a3e4578c9df829f8e259",
+      "8579003b70cad47d2f19",
+      "372b3d2dafa6c20a0a53",
+      "a7856fc0a51cce86ddc3",
+      "6e55c757f3fcc37abbfc",
+      "60caecdc0d21fd447da8",
+      "23de1706cb253fa1a8a1",
+      "ffcf73cb99c02173abf8",
+      "c693bfd24dcd36d20fe5",
+      "46e42884f335ba6b4838",
+      "1e473b31825ed931b87d",
+      "57b5426b21b9584c07e1",
+      "a0c4099ce77d1388afe4",
+      "63d0ab37a2627b0151bf",
+      "fd468736ffaa7e0bab5e",
+      "af490498029a958f7484",
+      "9e394a335414e630f87d",
+      "de9a0189f68349659ca5",
+      "86cf6f28946406bc86d5",
+      "266af65e9435adf7300a",
+      "98d6abf5cd151e6b369c",
+      "b812c00e26ce74b19771",
+      "9db041370055d79ad2b2",
+      "db6f60d7e9b81b6f6f6e",
+      "b35f01dadbce739e43ed",
+      "6b5d7951fc6e1d3c8618",
+      "e576121758424c20647b",
+      "1ea909e4c01989405353",
+      "4b7a492c77e049af0940",
+      "ced2ea26a01907a601f7",
+      "e2bee449c976de53a21c",
+      "bce3a701e8907b8763b9",
+      "d84cf7c5c0ab754e5dea",
+      "963dd12a1bad81e02b95",
+      "ebd17d90de03fdf27ffb",
+      "5f7b1a5dff725b887b8c",
+      "9c8ed37e1cdada170d13",
+      "7b810ccaf73291759de5",
+      "3c2b34aa6d7c29b2ab15",
+      "d9cf248fee82db226147",
+      "76aa1988fbcedcaf2790",
+      "abc16129dafa900ae693",
+      "f2b68b646e2650d9fe65",
+      "e400afe68cdbe37f50ee",
+      "5548f0aca653147325be",
+      "474b3a8b15f3836ccb1d",
+      "4583aee7493f146d1a1a",
+      "25840c3cdc5c08afcb83",
+      "ca13fe84a376dad3104d",
+      "9a9019078d27f694a5e6",
+      "264f3ae910ba469e9c54",
+      "6879f8b2d18ea059883b",
+      "25ef4012ace7615d1500",
+      "d9052e858e4ae294cae3",
+      "3c5ea80b9adf82670fff",
+      "8ea46ed23f1fec5b8fbb",
+      "53f5b8fc56de21e10db6",
+      "6837479087546dee7592",
+      "f818db228753ee33d80e",
+      "17d4d7c4b9c12331dcd4",
+      "4e8f5f06072f0965e239",
+      "71d43cc287ab725574e4",
+      "1b410a172efa59482b6c",
+      "43453b54b68e1e8d1c15",
+      "12343013e9f43bbc5273",
+      "b8f445c3bc81defbd5aa",
+      "f9f659e976bf32bd840b",
+      "0d91a8febbfacd5655bb",
+      "a05162911e5236d13bca",
+      "0351cbbc5d8076da949d",
+      "14c0f62612f476d595bd",
+      "ad46aac126a0893ef058",
+      "e49991bb4041afe9f825",
+      "4facfbdc7b53969e25a1",
+      "751cd6212c08ad4b1f47",
+      "e1824b95ad277f177c65",
+      "dcf269587a1db7b2b67d",
+      "8980d58aa5c8e63a3a59",
+      "95cd16cbe2fe1ae5b833",
+      "ed08833ff9fcd7ea64b7",
+      "cb71d41af2958092bf53",
+      "4b90c0db9272a595fe6c",
+      "3cf19b6f22508028d23b",
+      "f18a57be35a25d248814",
+      "dbc6bb28dbcaa45438fa",
+      "fb6197593301d406a78d",
+      "a9ee6d8e7288ac6e5418",
+      "ae5b8a3d3f90b61d3a5f",
+      "607a4e17dd45d4c169ec",
+      "9dfd6ee9914447726578",
+      "0b89bcccdd0e00457fcb",
+      "1ce2f70086762085df55",
+      "5bd8194045c2a80f51c5",
+      "d8e0654602b4008f20f8",
+      "7aaac3c96f3456971434",
+      "a556e5137ed785627d36",
+      "0bb6a1ebe70ff3221abc",
+      "c922bf3c447194adf1f8",
+      "a4bd445027c20962874d",
+      "95c3da5f725eb62446ac",
+      "008fa0f5c0e07b3d7867",
+      "a5abe2ec6bbe97b942c1",
+      "0694e4a95e288c361651",
+      "d71f2cc0f31ae5ca4230",
+      "c86e36ff503aa06167bc",
+      "ec325f15dc7a0873b51f",
+      "66dc69186154ee1f0f58",
+      "7bdb83fce5e211e0c2a9",
+      "cb8aa5b094a6d776e207",
+      "95c8be3581bbb9fdb4c2",
+      "d03deb715e81d8a35fd6",
+      "024f3a53eb9884b5afac",
+      "a7782e4f0d4751f6307e",
+      "9cb2a652e0720bfce0ef",
+      "d44bb9ccae6862b6a2e3",
+      "60956d00d8a87c603b34",
+      "721099a22339044ab42d",
+      "66b2dce7c61439388e7c",
+      "be362ac59d737c24bf93",
+      "6ecf49867825b1ebbffd",
+      "1c80624945031877aa3f",
+      "766078f771fab6235057",
+      "b57698b3d03150dcfe55",
+      "502d0741e8c7ab9b8722",
+      "6a2854e411041537a2a5",
+      "6cf51d70795d08f5ad6f",
+      "d0ac13e4609792736f0e",
+      "8e3ce6c5afeeb03afef7",
+      "5c9a94b6850116c4d7f5",
+      "978853b11b6d7e788b43",
+      "58df281409399f58bbd1",
+      "24d0bed4acff066b3e00",
+      "70673339d4b4d9bc7acf",
+      "7a39d4d0671e9dedcf01",
+      "5989fa11b090037269a0",
+      "2cedaf7e4f67920940a7",
+      "ca50b40467bb9c029829",
+      "484f04c5338538a37fc9",
+      "2517d49c4d51ed02179a",
+      "7a6144419f7a0ccbd266",
+      "e80e15e5dc6aef1e1e92",
+      "7e42fe31b8040c414367",
+      "2323f77c719f032b299b",
+      "6d79f01b846f153888f6",
+      "eb6dc5dfa9fa2ab5ed93",
+      "5d6fbf9da6caf85c8543",
+      "8d7b48976cceb6a9dda1",
+      "21770dc3a5ae1eb0953f",
+      "f047e51ee686781c0bb9",
+      "c42a210e3e165f4076cf",
+      "0f6265c2162f56985f69",
+      "21424acef2cac5716170",
+      "da5696f7a26ff7db4340",
+      "3021477eea569a4b8b28",
+      "d37e70091d27a9123dba",
+      "876de05c22f21d70e1cc",
+      "631597120bc27b1bfea9",
+      "0148ef612c663842a930",
+      "081f6e19f72aa82081ac",
+      "2ed3456d29801d2432a5",
+      "373366c3a63ad45d410b",
+      "479422ec1982e77f3595",
+      "05e6bb79606ea6f2960a",
+      "69f565414c374f64706b",
+      "6b52218573bd6ad6c69b",
+      "39666844368cc9dfa3b8",
+      "97c8aace8df76a806048",
+      "4cb84844cd4dfc389299",
+      "64bde45213b269bb897f",
+      "847689b9cfd0a7f7c666",
+      "0e27543db41bea7984c1",
+      "cc1a09aea26601982783",
+      "14ffe0d4f6182a762758",
+      "e178e9a5bc6b9a27ee4a",
+      "4f36ef566425777809d2",
+      "5980489df7e2163c1e19",
+      "d61d7e92e39d228370ab",
+      "71db9fb8cc617bca0b99",
+      "725d366653ac63ba891a",
+      "03dad2893dd1e80c6d68",
+      "434f360a0f18b5c7442d",
+      "40819138fddb349c190c"
+    ],
+    "nodes": 20000,
+    "stockfish_sha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+    "checkpoints": {
+      "v0": "407ae27f7033f1070da7e8fe45dc9146cf89a1bad4dde60fc2f562accd30593e",
+      "early17k": "3e9dc8d009cab2f257733e7c1ba2a6dea325fe1cb92fab77028add3da7120d94",
+      "ppo100k": "72b4fcb6efdda3ae065859642c73f075b02744821764dc482f04954a55a0f5a9",
+      "latest600k": "b40bbc9267c162551f852fd1df6f03f2b9e613fbfd49e8095ec5f1aa4ead1126",
+      "pool600k": "bdd6a727924d7a4a7c581800f99738def1663a6c16247f5679b37a0bf7489f2c"
+    }
+  },
+  "completed_rows": 3000,
+  "expected_rows": 3000
+}

@@ -1,0 +1,4 @@
+chess_rl/**/*.py -text
+data/processed/*.json -text
+results/**/*.json -text
+*.cmd text eol=crlf

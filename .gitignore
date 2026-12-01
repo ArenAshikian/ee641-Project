@@ -1,6 +1,4 @@
-# ------------------------------------------------------------
-# Python environments, caches, and build files
-# ------------------------------------------------------------
+# Environments and generated artifacts
 .venv/
 venv/
 env/
@@ -12,67 +10,49 @@ __pycache__/
 *.egg-info/
 build/
 dist/
-
-# ------------------------------------------------------------
-# Large datasets and downloaded training data (28 GB+)
-# ------------------------------------------------------------
-/data/
-*.pgn
-*.zst
-*.bz2
-*.parquet
-
-# ------------------------------------------------------------
-# Model checkpoints and weights
-# Important checkpoints will be shared using GitHub Releases.
-# ------------------------------------------------------------
+/outputs/
+/raw/
+/research_archive/
+# Data: only these frozen evaluation-only manifests are allowed.
+/data/*
+!/data/processed/
+/data/processed/*
+!/data/processed/maia_openings.json
+!/data/processed/maia_confirmation_oct2026.json
+!/data/processed/puzzle_generalization.json
+!/data/processed/position_generalization_oct2026.json
+!/data/processed/position_generalization_oct2026_expanded_v2.json
+!/data/processed/position_generalization_oct2026_confirmation_v3.json
+!/data/processed/final_tournament_openings_2026.json
+# Training inputs and model files must remain outside Git.
 /checkpoints/
+/benchmarks/
+/engines/
 *.pt
 *.pth
 *.ckpt
 *.safetensors
 *.onnx
 *.pb.gz
-
-# ------------------------------------------------------------
-# Training and evaluation outputs
-# Share important results, but not raw experiment artifacts.
-# The exceptions also work for nested output folders.
-# ------------------------------------------------------------
-/outputs/**
-!/outputs/**/
-!/outputs/**/*.csv
-!/outputs/**/*.json
-!/outputs/**/*.md
-!/outputs/**/*.png
-!/outputs/**/*.svg
-!/outputs/**/*.pdf
-
-# ------------------------------------------------------------
-# Downloaded benchmark engines/models (keep benchmark code)
-# ------------------------------------------------------------
-/benchmarks/maia/
-/benchmarks/lc0/
-/benchmarks/stockfish/
-
-# ------------------------------------------------------------
-# Local archives, logs, and temporary files
-# ------------------------------------------------------------
-/research_archive/
+*.npz
+*.npy
+*.pgn
+*.zst
+*.bz2
+*.parquet
 *.zip
 *.log
 *.tmp
 *.bak
+*.exe
+*.dll
 .DS_Store
-Thumbs.db
-
-# ------------------------------------------------------------
-# Private credentials and machine-specific settings
-# ------------------------------------------------------------
+# Private credentials
 .env
 .env.*
-!.env.example
 *.token
 *token*.txt
 secrets.json
 credentials.json
+*.pem
+*.key

@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 import chess
 
-from chess_rl.ppo_long import (check_start, checkpoint_for, paired_interval,
+from chess_rl.training.warmup import (check_start, checkpoint_for, paired_interval,
                                play_eval_game, result_score, settings)
 
 
@@ -46,7 +46,7 @@ class TestLongPPO(unittest.TestCase):
     def test_cutoff_is_not_a_draw(self):
         def first_legal(model, board, device, sample=False):
             return next(iter(board.legal_moves)), None
-        with patch('chess_rl.ppo_long.one_move', side_effect=first_legal):
+        with patch('chess_rl.training.warmup.one_move', side_effect=first_legal):
             result = play_eval_game(object(), object(), [], chess.WHITE, 'cpu',
                                     max_plies=4, seed=1)
         self.assertTrue(result['truncated'])
@@ -57,8 +57,8 @@ class TestLongPPO(unittest.TestCase):
         board = chess.Board()
         for move in ('f2f3', 'e7e5', 'g2g4'):
             board.push_uci(move)
-        with patch('chess_rl.ppo_long.board_from_opening', return_value=board), \
-             patch('chess_rl.ppo_long.one_move', return_value=(chess.Move.from_uci('d8h4'), None)):
+        with patch('chess_rl.training.warmup.board_from_opening', return_value=board), \
+             patch('chess_rl.training.warmup.one_move', return_value=(chess.Move.from_uci('d8h4'), None)):
             result = play_eval_game(object(), object(), [], chess.WHITE, 'cpu',
                                     max_plies=4, seed=1)
         self.assertFalse(result['truncated'])

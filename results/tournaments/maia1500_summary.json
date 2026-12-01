@@ -1,0 +1,195 @@
+{
+  "complete": true,
+  "models_or_matchups": [
+    {
+      "by_candidate_color": {
+        "black": {
+          "games": 256,
+          "score": 0.541015625
+        },
+        "white": {
+          "games": 256,
+          "score": 0.56640625
+        }
+      },
+      "candidate": "v0",
+      "ci95_opening_bootstrap": [
+        0.5166015625,
+        0.5908203125
+      ],
+      "completed_game_score": 0.5537109375,
+      "completed_games": 512,
+      "draws": 135,
+      "experiment": "maia1500",
+      "fully_completed_pairs": 256,
+      "losses": 161,
+      "mean_wall_seconds": 0.191551171875,
+      "median_additional_plies": 65.0,
+      "opponent": "maia1500",
+      "paired_opening_score": 0.5537109375,
+      "recorded_games": 512,
+      "scheduled_games": 512,
+      "termination_reasons": {
+        "CHECKMATE": 377,
+        "INSUFFICIENT_MATERIAL": 6,
+        "STALEMATE": 30,
+        "THREEFOLD_REPETITION": 99
+      },
+      "truncated": 0,
+      "wins": 216
+    },
+    {
+      "by_candidate_color": {
+        "black": {
+          "games": 256,
+          "score": 0.55078125
+        },
+        "white": {
+          "games": 256,
+          "score": 0.59375
+        }
+      },
+      "candidate": "early17k",
+      "ci95_opening_bootstrap": [
+        0.5361328125,
+        0.607421875
+      ],
+      "completed_game_score": 0.572265625,
+      "completed_games": 512,
+      "draws": 140,
+      "experiment": "maia1500",
+      "fully_completed_pairs": 256,
+      "losses": 149,
+      "mean_wall_seconds": 0.19236328125,
+      "median_additional_plies": 67.0,
+      "opponent": "maia1500",
+      "paired_opening_score": 0.572265625,
+      "recorded_games": 512,
+      "scheduled_games": 512,
+      "termination_reasons": {
+        "CHECKMATE": 372,
+        "INSUFFICIENT_MATERIAL": 6,
+        "STALEMATE": 20,
+        "THREEFOLD_REPETITION": 114
+      },
+      "truncated": 0,
+      "wins": 223
+    },
+    {
+      "by_candidate_color": {
+        "black": {
+          "games": 256,
+          "score": 0.591796875
+        },
+        "white": {
+          "games": 256,
+          "score": 0.640625
+        }
+      },
+      "candidate": "ppo100k",
+      "ci95_opening_bootstrap": [
+        0.580078125,
+        0.6513671875
+      ],
+      "completed_game_score": 0.6162109375,
+      "completed_games": 512,
+      "draws": 133,
+      "experiment": "maia1500",
+      "fully_completed_pairs": 256,
+      "losses": 130,
+      "mean_wall_seconds": 0.2009869140625,
+      "median_additional_plies": 73.0,
+      "opponent": "maia1500",
+      "paired_opening_score": 0.6162109375,
+      "recorded_games": 512,
+      "scheduled_games": 512,
+      "termination_reasons": {
+        "CHECKMATE": 379,
+        "INSUFFICIENT_MATERIAL": 6,
+        "STALEMATE": 27,
+        "THREEFOLD_REPETITION": 100
+      },
+      "truncated": 0,
+      "wins": 249
+    },
+    {
+      "by_candidate_color": {
+        "black": {
+          "games": 256,
+          "score": 0.5703125
+        },
+        "white": {
+          "games": 256,
+          "score": 0.638671875
+        }
+      },
+      "candidate": "latest600k",
+      "ci95_opening_bootstrap": [
+        0.568359375,
+        0.6396484375
+      ],
+      "completed_game_score": 0.6044921875,
+      "completed_games": 512,
+      "draws": 139,
+      "experiment": "maia1500",
+      "fully_completed_pairs": 256,
+      "losses": 133,
+      "mean_wall_seconds": 0.200986328125,
+      "median_additional_plies": 72.0,
+      "opponent": "maia1500",
+      "paired_opening_score": 0.6044921875,
+      "recorded_games": 512,
+      "scheduled_games": 512,
+      "termination_reasons": {
+        "CHECKMATE": 373,
+        "FIFTY_MOVES": 1,
+        "INSUFFICIENT_MATERIAL": 10,
+        "STALEMATE": 25,
+        "THREEFOLD_REPETITION": 103
+      },
+      "truncated": 0,
+      "wins": 240
+    },
+    {
+      "by_candidate_color": {
+        "black": {
+          "games": 256,
+          "score": 0.5703125
+        },
+        "white": {
+          "games": 256,
+          "score": 0.623046875
+        }
+      },
+      "candidate": "pool600k",
+      "ci95_opening_bootstrap": [
+        0.55859375,
+        0.6337890625
+      ],
+      "completed_game_score": 0.5966796875,
+      "completed_games": 512,
+      "draws": 121,
+      "experiment": "maia1500",
+      "fully_completed_pairs": 256,
+      "losses": 146,
+      "mean_wall_seconds": 0.2094115234375,
+      "median_additional_plies": 71.5,
+      "opponent": "maia1500",
+      "paired_opening_score": 0.5966796875,
+      "recorded_games": 512,
+      "scheduled_games": 512,
+      "termination_reasons": {
+        "CHECKMATE": 391,
+        "INSUFFICIENT_MATERIAL": 13,
+        "STALEMATE": 24,
+        "THREEFOLD_REPETITION": 84
+      },
+      "truncated": 0,
+      "wins": 245
+    }
+  ],
+  "note": "Truncated games are not scored as draws; intervals resample two-color openings.",
+  "recorded": 2560,
+  "scheduled": 2560,
+  "stage": "maia1500"
+}

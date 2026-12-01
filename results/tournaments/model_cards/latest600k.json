@@ -1,0 +1,9 @@
+{
+  "input_history_channels": 61,
+  "policy_action_dimension": 4672,
+  "reported_blocks": null,
+  "reported_channels": null,
+  "sha256": "b40bbc9267c162551f852fd1df6f03f2b9e613fbfd49e8095ec5f1aa4ead1126",
+  "total_parameters": 3167578,
+  "trainable_parameters": 3167578
+}
